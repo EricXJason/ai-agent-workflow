@@ -1,0 +1,61 @@
+# AGENTS-BACK.md | 後端與資料庫特化規範
+
+> 更新日期: 2026-11-29
+> 適用: 後端（Java / Spring Boot、NestJS、Go、FastAPI）、關聯式資料庫與微服務。繼承 `AGENTS.md`；HTTP 動詞、多分支映射、方法順序見 `AGENTS.md` §3，註解底線見 §5，完整 S～E 分級見 `comment-audit` Skill。
+> 既有代碼不主動大改，與本檔不一致處於 `代碼最佳化` 時對齊。本專案的資料庫、ORM 與服務選擇見 `AGENTS-PROJECT.md`。
+
+## 1. 專案結構與分層
+
+- 全端專案根目錄分為 `frontend/` 與 `backend/` 兩個獨立目錄，各自管理相依套件、設定與建置。
+- 拓撲：`Controller (1) → Business Service / Facade (1) → 領域資源 (1 對多)`，以業務意圖（Use Case）為邊界，不以資料表為邊界。
+- 四條黃金法則：
+  1. **Controller 極輕薄**：一個 Controller 只對應一個入口 Service；只做 HTTP 接收、`@Valid` 校驗與統一格式的回應。禁止注入 Repository、禁止業務邏輯、禁止自行串接多個 Service。
+  2. **Service 以業務流程命名**：禁止單表對單 Service 的機械式 CRUD；一個 Service 可注入 1~3 個 Repository；跨領域複雜流程建立專屬 Facade。**Service 預設直接寫成單一具體類別**，只有出現 2 個以上實作或必須替換時才抽介面（介面以能力命名、不加 `I` 前綴）。
+  3. **事務只在 Service 層**：寫入、修改、軟刪除方法必須顯式標註 `@Transactional(rollbackFor = Exception.class)`；純查詢方法必須顯式標註 `@Transactional(readOnly = true)`。Controller 與 Repository 禁止標註 `@Transactional`。
+  4. **禁止 Service 平級互呼**（消除循環依賴）：實體自身狀態變更封裝在 Entity 方法；跨實體純計算抽成 `@Component`；Service 只向下呼叫 Repository 或 Component。
+
+## 2. Java / Spring Boot 工程標準
+
+- **依賴注入**：全專案（含測試）禁止 `@Autowired` 欄位注入；一律使用建構子注入，搭配 Lombok `@RequiredArgsConstructor` 與 `private final` 成員。
+- **設定外部化**：業務參數、信箱、金鑰、時效、環境設定 100% 放在 `application.properties` 或 `.env`；禁止在 Java 內寫降級值，設定缺失時應用啟動即報錯。優先使用 `@ConfigurationProperties` 統一綁定。
+- **DTO 映射**：使用私有轉換方法（如 Service 底部的 `convertToResponse`）或靜態工廠（`UserResponse.from(entity)`）；禁止 ModelMapper 等執行期反射映射庫。
+- **Lombok**：全專案禁止 `@Data`。
+
+  | 類型 | 標註 |
+  | :--- | :--- |
+  | Entity | `@Getter`、`@NoArgsConstructor(access = AccessLevel.PROTECTED)`、`@AllArgsConstructor(access = AccessLevel.PRIVATE)`、`@Builder`；**禁止 `@Setter`**，狀態變更透過具業務語意的方法（如 `freeze()`）；`@ToString` 必須排除所有關聯欄位，否則不要加 |
+  | Request DTO | `@Getter`、`@Setter`、`@NoArgsConstructor` |
+  | Response DTO | `@Getter`、`@Builder`、`@AllArgsConstructor`、`@ToString` |
+
+- **日誌**：使用 `@Slf4j`，禁止 `System.out.println`。
+- **命名**：
+  - Java：類別 `PascalCase.java`；成員與變數 `camelCase`；實作類別僅在抽出介面時加 `Impl`。
+  - NestJS：檔案 `kebab-case.service.ts`，私有成員 `private camelCase`。
+  - Python（FastAPI）：檔案 `snake_case.py`，類別 `PascalCase`，函式與變數 `snake_case`。
+  - Go：檔案 `snake_case.go`，匯出成員 `PascalCase`，私有成員 `camelCase`。
+- **測試**：單元測試使用 JUnit 5 + Mockito，採建構子注入或顯式傳參；Spring 整合測試以 `src/test/resources/junit-platform.properties` 設定 `spring.test.constructor.autowire.mode=all`，測試類別用 `private final` 欄位加 `@RequiredArgsConstructor`，禁止 `@Autowired` 欄位注入；日常只跑受影響範圍，全量測試只在 `功能點收驗收`。
+- **註解**：依 `AGENTS.md` §5 與 `comment-audit` Skill。類別上方 Javadoc 寫責任、聯動、邊界；每個方法（含 private、Mapper 介面方法、測試輔助方法）都有具體說明；Mapper XML 檔頭寫用途與對應資料表；`application.properties` 依 `comment-audit` 規範採分組註解。
+- **交易**：寫入方法 `@Transactional(rollbackFor = Exception.class)`，純查詢（含只讀資料庫的非 CRUD 方法）`@Transactional(readOnly = true)`。
+
+## 3. 資料庫與 ORM
+
+- **SQL 唯一路徑（SSOT）**：DDL 與種子資料只能放在下列位置，禁止散落在根目錄或暫存檔。
+  - 使用 Docker 容器化資料庫（預設）：`docker/<資料庫>/init-scripts/`，以 `01_xxx.sql`、`02_xxx.sql` 數字編號依序命名，由容器首次啟動執行，以 `docker/sync-db.sh` 熱重跑。
+  - 未使用 Docker：`backend/src/main/resources/database/`（`schema.sql`、`data.sql`）。
+- **禁止 Hibernate 改表**：`spring.jpa.hibernate.ddl-auto` 永遠為 `none`；結構異動只能由上述 SQL 腳本主導。
+- **100% 原生 SQL**，條件一律命名參數綁定，禁止字串拼接：
+  - JPA：禁止方法名稱推導與內建查詢（`findByXxx`、`findAll`、`findById` 等）；檢索、分頁、統計用 `@Query(value = "...", nativeQuery = true)`；寫入刪除加 `@Modifying`；分頁提供 `countQuery`；唯一允許的內建方法是 `save()`、`saveAll()`。
+  - MyBatis：SQL 寫在 Mapper XML，參數用 `#{}`，禁止 `${}`；狀態變更用條件更新（只改仍在預期狀態的那一筆）。
+- **禁止 `@ManyToMany`**：多對多必須拆為獨立中介實體，`EntityA (1)↔(N) Intermediate (N)↔(1) EntityB`，以 `@OneToMany` 與 `@ManyToOne` 管理。
+- **快取（有使用時）**：Cache-Aside；空值快取防穿透、互斥鎖防擊穿、過期時間加 10%~20% 隨機偏移防雪崩。
+
+## 4. 資安與部署
+
+- 完整規格以 docs 的資安規格（`NN-security.md`）為準。
+- **機敏設定**：JWT 密鑰、資料庫連線、各服務金鑰一律從 `.env` 或部署環境變數讀取，設定檔、`docker-compose.yml`、初始化與同步腳本都不得寫死；每個 `.env` 都要有只列鍵名與說明的 `.env.example`。
+- 錯誤回應遵循 RFC 9457，不外洩堆疊與內部例外；權限使用 RBAC 與方法級 `@PreAuthorize`。
+- 新增或修改認證、Token、密碼、CORS、Cookie、郵件服務或容器部署時，先載入 `security-baseline` Skill，依其中的標準實作與註解。
+
+## 6. MCP
+
+對接資料庫或雲端服務（MySQL、Redis、Cloudflare 等）且環境具備 MCP 時，主動建議啟用（見 `AGENTS.md` §6）。

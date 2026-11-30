@@ -1,0 +1,51 @@
+#!/bin/bash
+# ============================================================================
+# 腳本名稱: commit-msg
+# 用途: 強制 Commit 訊息第一行為純英文 `<type>(<scope>): <description>`，
+#       type 限 feat、fix、refactor、perf、chore、docs、style、test；scope 可省略，
+#       有寫時必須在 AGENTS-PROJECT.md 的 `commit-scopes:` 清單內（找不到清單時不檢查 scope）；
+#       描述以小寫開頭、句尾不加句號；整則訊息不得含 AI 署名或產生標記。
+#       Git 自動產生的 Merge、Revert、fixup!、squash! 訊息放行。
+# 執行時機: git commit 寫完訊息後由 Git 自動執行（git config core.hooksPath .agents/hooks）。
+# 覆寫方式: 確認誤判時可用 git commit --no-verify 略過，但必須先由人類確認。
+# ============================================================================
+FIRST=$(grep -vE '^\s*#' "$1" | head -1)
+
+# 整則訊息不得有 AI 署名或產生標記（人類明確要求）
+if grep -vE '^\s*#' "$1" | grep -qiE 'co-authored-by:.*(claude|anthropic|openai|chatgpt|codex|gemini|copilot|cursor)|generated (with|by) .*(claude|ai|chatgpt|codex|gemini|copilot)|noreply@anthropic\.com|🤖'; then
+    echo "❌ Commit 訊息不得包含 AI 署名或產生標記（Co-Authored-By、Generated with、🤖 等），請刪除後再提交。"
+    exit 1
+fi
+
+case "${FIRST}" in
+    Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+if ! printf '%s' "${FIRST}" | grep -qE '^(feat|fix|refactor|perf|chore|docs|style|test)(\([a-z0-9._/-]+\))?: [^ ].*$'; then
+    echo "❌ Commit 訊息格式不符：${FIRST}"
+    echo "   應為 <type>(<scope>): <description>，type 限 feat、fix、refactor、perf、chore、docs、style、test。"
+    exit 1
+fi
+if printf '%s' "${FIRST}" | LC_ALL=C grep -q '[^ -~]'; then
+    echo "❌ Commit 訊息第一行必須是純英文：${FIRST}"
+    exit 1
+fi
+
+# 描述以小寫開頭、句尾不加句號
+DESC="${FIRST#*: }"
+if printf '%s' "${DESC}" | grep -qE '^[A-Z]|\.$'; then
+    echo "❌ 描述須以小寫開頭、句尾不加句號：${FIRST}"
+    exit 1
+fi
+
+# scope 必須在專案清單內
+SCOPE=$(printf '%s' "${FIRST}" | sed -nE 's/^[a-z]+\(([^)]+)\):.*/\1/p')
+LIST_FILE="$(git rev-parse --show-toplevel)/AGENTS-PROJECT.md"
+if [ -n "${SCOPE}" ] && [ -f "${LIST_FILE}" ]; then
+    SCOPES=$(sed -nE 's/^commit-scopes:[[:space:]]*//p' "${LIST_FILE}" | head -1)
+    if [ -n "${SCOPES}" ] && ! printf ' %s ' "${SCOPES}" | grep -q " ${SCOPE} "; then
+        echo "❌ scope「${SCOPE}」不在 AGENTS-PROJECT.md 的清單內：${SCOPES}"
+        echo "   橫跨多個模組請省略 scope；新模組請先把 scope 加進清單。"
+        exit 1
+    fi
+fi

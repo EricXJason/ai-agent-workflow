@@ -1,0 +1,40 @@
+#!/bin/bash
+# ============================================================================
+# 腳本名稱: pre-commit
+# 用途: 提交前強制擋下機敏檔案與金鑰，不依賴 AI 是否記得規則。
+#   1. 暫存區出現 .env（.env.example 除外）、私鑰、憑證檔就中止。
+#   2. 暫存的新增內容出現私鑰標頭或常見雲端金鑰格式就中止。
+#   3. 暫存區出現本機專用 AI 資產與文檔（AGENTS*.md、CLAUDE.md 等）就中止。
+# 執行時機: git commit 前由 Git 自動執行（git config core.hooksPath .agents/hooks）。
+# 覆寫方式: 確認誤判時可用 git commit --no-verify 略過，但必須先由人類確認。
+# ============================================================================
+set -e
+
+FILES=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "${FILES}" ] && exit 0
+BLOCKED=""
+
+# 第一步：檔名檢查
+while IFS= read -r file; do
+    base=$(basename "${file}")
+    case "${base}" in
+        .env.example) ;;
+        .env|.env.*|*.pem|*.key|*.p12|*.pfx|*.jks|id_rsa|id_ed25519|credentials.json|service-account*.json)
+            BLOCKED="${BLOCKED}\n  機敏檔案：${file}" ;;
+    esac
+    case "${file}" in
+        AGENTS*.md|CLAUDE.md|AI-AGENT-WORKFLOW-GUIDE.md|.agents/*|.claude/*|docs/change-log.md|docs/check-list.md|docs/development-plan.md)
+            BLOCKED="${BLOCKED}\n  本機專用檔：${file}" ;;
+    esac
+done <<< "${FILES}"
+
+# 第二步：新增內容檢查（只看加進來的行）
+PATTERN='-----BEGIN ([A-Z]+ )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9_-]{32,}|ghp_[A-Za-z0-9]{36}|xox[bp]-[A-Za-z0-9-]{20,}'
+HITS=$(git diff --cached -U0 | grep -E '^\+' | grep -vE '^\+\+\+' | grep -E -- "${PATTERN}" | cut -c1-80 || true)
+[ -n "${HITS}" ] && BLOCKED="${BLOCKED}\n  疑似金鑰內容：\n${HITS}"
+
+if [ -n "${BLOCKED}" ]; then
+    echo -e "❌ 提交已中止：${BLOCKED}"
+    echo "   請移出暫存區（git restore --staged <檔案>）；確認是誤判再由人類決定是否 --no-verify。"
+    exit 1
+fi
