@@ -46,9 +46,10 @@ echo "▶ 目標專案: $TARGET_DIR"
 cp -a "$SCRIPT_DIR/AGENTS.md" "$TARGET_DIR/"
 cp -a "$SCRIPT_DIR/AI-AGENT-WORKFLOW-GUIDE.md" "$TARGET_DIR/"
 cp -a "$SCRIPT_DIR/VERSION" "$TARGET_DIR/.ai-workflow-version"
-rm -rf "$TARGET_DIR/.agents" "$TARGET_DIR/.claude"
+rm -rf "$TARGET_DIR/.agents" "$TARGET_DIR/.claude" "$TARGET_DIR/guide-books"
 cp -a "$SCRIPT_DIR/.agents" "$TARGET_DIR/"
 cp -a "$SCRIPT_DIR/.claude" "$TARGET_DIR/"
+cp -a "$SCRIPT_DIR/guide-books" "$TARGET_DIR/"
 
 # 2. 按需複製前後端規則與動態生成 CLAUDE.md
 {
@@ -70,6 +71,7 @@ IGNORE_ENTRIES=(
   "AGENTS*.md"
   "CLAUDE.md"
   "AI-AGENT-WORKFLOW-GUIDE.md"
+  "guide-books/"
   ".ai-workflow-version"
   ".agents/"
   ".claude/"

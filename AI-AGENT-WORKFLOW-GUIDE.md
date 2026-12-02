@@ -105,7 +105,11 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
 
 - **3 種載體（擇一，不混用）**：`簡潔模式`（純文字網格）、`插畫模式`（SVG 向量插畫）、`真實模式`（紀實攝影）。
 - **8 套內建色彩主題**：`monochrome`（黑白現代）、`tech-blue`（藍白現代）、`eco-green`（環保綠色）、`warm-craft`（暖沙大地）、`obsidian-dark`（極簡深色）、`scifi-hud`（科幻 HUD）、`cyber-violet`（紫黑未來）、`crimson-luxe`（酒紅精品）。
-- **參考 Canva 風格**：直接貼上 Canva 連結說「參考這份風格製作簡報：`<連結>`」（需先連線 Canva MCP），詳細色票定義見 `.agents/skills/presentation/references/themes.md`。
+- **詳細分冊手冊（隨工作流一併同步至專案 `guide-books/`）**：
+  - [01｜Git 版本控制與發布](./guide-books/01-git-workflow.md)
+  - [02｜專案簡報與講稿製作](./guide-books/02-presentation.md)
+  - [03｜系統分析、註解稽核、最佳化與驗收](./guide-books/03-quality-and-qa.md)
+  - [04｜資安基準、HUD 圖表與教學模式](./guide-books/04-architecture-and-security.md)
 
 ---
 
