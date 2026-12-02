@@ -21,14 +21,14 @@
 | `CLAUDE.md` | Claude Code 啟動入口（`@` 匯入適用本專案的常駐檔） | 全類型專案；Claude 啟動載入 |
 | `.agents/skills/` | 跨工具標準 Skills（系統分析、註解、最佳化、驗收、教學、Mermaid、Git、簡報、後端資安基準） | 按需載入（`SKILL.md`）；**唯一實體位置**，`.claude/skills` 為軟連結 |
 | `.agents/hooks/` | Git hooks：擋機敏檔、金鑰內容、本機專用檔與不合格式的 Commit 訊息 | `git config core.hooksPath .agents/hooks` 啟用 |
-| `AI-AGENT-WORKFLOW-GUIDE.md` / `guide-books/` | 人類專屬操作白皮書與分冊手冊（**AI 無須載入**） | 僅供人類閱讀 |
+| `AI-AGENT-WORKFLOW-GUIDE.md` | 人類專屬操作白皮書（**AI 無須載入**） | 僅供人類閱讀 |
 
-**工具組遷移方式**：通用檔（`AGENTS.md`、`AGENTS-FRONT.md`、`AGENTS-BACK.md`、`AI-AGENT-WORKFLOW-GUIDE.md`、`guide-books/`、`CLAUDE.md`、`.agents/`、`.claude/`）皆直接隨專案存放，不依賴外部本機目錄。遷移至新專案或新電腦時，直接從既有專案複製上述通用檔過去即可（不複製專案專屬的 `AGENTS-PROJECT.md` 與 `docs/`）；只屬於本專案的慣例寫在專案的 `docs/` 或 `AGENTS-PROJECT.md`。
+**工具組遷移方式**：通用檔（`AGENTS.md`、`AGENTS-FRONT.md`、`AGENTS-BACK.md`、`AI-AGENT-WORKFLOW-GUIDE.md`、`CLAUDE.md`、`.agents/`、`.claude/`）皆直接隨專案存放，不依賴外部本機目錄。遷移至新專案或新電腦時，直接從既有專案複製上述通用檔過去即可（不複製專案專屬的 `AGENTS-PROJECT.md` 與 `docs/`）；只屬於本專案的慣例寫在專案的 `docs/` 或 `AGENTS-PROJECT.md`。
 
 **`AGENTS-PROJECT.md` 為選用**：預設不建立；專案專屬的元件與慣例寫在 `docs/` 規格書（UI/UX 規範、架構）。只有人類要求時才建立，建立後由 AI 維護（含 `commit-scopes:` 清單）。
 
 **本機資產守衛（Local Asset Guard）**：
-- `AI-AGENT-WORKFLOW-GUIDE.md`、`guide-books/`、`AGENTS*.md`、`CLAUDE.md`、`.agents/`、`.claude/`、`docs/change-log.md`、`docs/check-list.md`、`docs/development-plan.md` 為本機專用資產，必須列入 `.gitignore`，禁止推送遠端。
+- `AI-AGENT-WORKFLOW-GUIDE.md`、`AGENTS*.md`、`CLAUDE.md`、`.agents/`、`.claude/`、`docs/change-log.md`、`docs/check-list.md`、`docs/development-plan.md` 為本機專用資產，必須列入 `.gitignore`，禁止推送遠端。
 - 任何 Git 操作禁止刪除或覆蓋它們（禁用 `git clean -x`）。遺失時 Agent 必須立即停止並通報人類；缺失的 `change-log.md` / `check-list.md` 可重新建立空白初始版。
 - 專案根目錄存在 `AGENTS.md` 時，`docs/change-log.md` 與 `docs/check-list.md` 缺失必須主動建立初始版。
 

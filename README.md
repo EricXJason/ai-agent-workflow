@@ -73,7 +73,6 @@ git clone https://github.com/EricXJason/ai-agent-workflow.git
 | `AGENTS-BACK.md` | **後端開發規範**：分層邊界、資料庫與交易一致性、錯誤處理與 API 契約 |
 | `CLAUDE.md` | **Claude Code 啟動入口**：依安裝參數動態 `@` 匯入適用本專案的規範檔 |
 | `AI-AGENT-WORKFLOW-GUIDE.md` | **人類操作白皮書**：完整指令對照與日常使用指南（AI 無須載入） |
-| `guide-books/` | **分冊實戰手冊**：涵蓋 Git、簡報主題、系統分析、QA 與資安（隨安裝同步至專案） |
 | `.agents/skills/` | **9 大跨工具標準 Skills**（唯一實體位置） |
 | `.agents/hooks/` | **Git Hooks 守衛**：防呆攔截機敏資訊與不合規 Commit |
 | `remote-install.sh` / `install.sh` | **遠端與本機一鍵安裝／升級腳本** |
