@@ -527,6 +527,8 @@ body {
   position: relative;
   z-index: 2;
   flex: 1;
+  min-height: 0;
+  overflow: hidden;
   padding: 28px 114px;
   display: flex;
   flex-direction: column;
@@ -774,7 +776,7 @@ body {
 }
 
 .chain-step {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -786,7 +788,7 @@ body {
 }
 
 .chain-sub {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.4;
 }
@@ -1434,7 +1436,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.06em;
   padding: 3px 10px;
@@ -1465,7 +1467,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.06em;
   padding: 5px 12px;
@@ -1544,7 +1546,7 @@ body {
 }
 
 .flow-step {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.08em;
   margin-bottom: 10px;
@@ -1598,10 +1600,10 @@ body {
 }
 
 .flow-dot {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -1634,7 +1636,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: #e4e4e7;
@@ -1646,7 +1648,7 @@ body {
 }
 
 .flow-ex-text {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.4;
   color: #ffffff;
@@ -1902,7 +1904,7 @@ body {
 }
 
 .pos-guard-k {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: #a1a1aa;
 }
@@ -2045,7 +2047,7 @@ body {
 }
 
 .roadmap-phase {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: var(--ink-muted);
@@ -2232,7 +2234,7 @@ body {
 }
 
 .pos-guard-k {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: #a1a1aa;
 }
@@ -2375,7 +2377,7 @@ body {
 }
 
 .roadmap-phase {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: var(--ink-muted);
