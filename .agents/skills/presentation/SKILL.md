@@ -113,8 +113,8 @@ description: >-
 - **主題一鍵切換**：透過 `<body data-theme="...">` 套用色彩與質感變數（預設 `monochrome` 黑白現代；內建 `tech-blue`、`eco-green`、`warm-craft`、`obsidian-dark`、`scifi-hud`、`cyber-violet`、`crimson-luxe`）。完整色票表與 Canva 參考匯入規則見 [themes.md](./references/themes.md)。
 
 ### 2.9 輸出資料夾與檔案命名規範
-- **預設單一簡報資料夾**：`ppt/`（內含 `index.html`、`style.css`、`slides.js`、`script.md`、`speech.md`、`fonts/`，真實模式另含 `images/`）。
-- **同專案產出多套載體／主題時**：
-  - 講稿與結構真實來源（SSOT）維持在 `ppt/script.md` 與 `ppt/speech.md`，不重複散落。
-  - 各風格變體資料夾統一命名為 **`ppt-<載體>-<主題>/`**（僅區分載體時可簡寫為 `ppt-<載體>/`，例如 `ppt-illustrated/`、`ppt-real/`、`ppt-minimal-scifi-hud/`、`ppt-real-eco-green/`）。
-  - 每個簡報資料夾內部檔名固定一致：`index.html`、`style.css`、`slides.js`、`fonts/`、`images/`（若適用），確保開啟與匯出腳本 100% 通用。
+- **根目錄永遠只保留單一 `ppt/`**：
+  - 講稿與結構真實來源（SSOT）固定位於 `ppt/script.md` 與 `ppt/speech.md`。
+  - **僅產出單一風格簡報時**：檔案直接放於 `ppt/`（`index.html`、`style.css`、`slides.js`、`fonts/`，真實模式另含 `images/`）。
+  - **同專案產出多套載體／主題時**：各變體統一收進 **`ppt/<載體>-<主題>/`**（例如 `ppt/minimal-monochrome/`、`ppt/illustrated-monochrome/`、`ppt/real-monochrome/`、`ppt/minimal-scifi-hud/`），各子資料夾共用上層 `ppt/script.md` 與 `ppt/speech.md`。
+  - **資料夾內標準檔名固定不變**：`index.html`、`style.css`、`slides.js`、`fonts/`、`images/`（真實模式專用，`s1.jpg`～`sN.jpg`）。
