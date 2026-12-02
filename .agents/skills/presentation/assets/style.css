@@ -27,9 +27,159 @@
   --ink-muted: #52525b;
   --ink-subtle: #71717a;
   --footer-line: #1c2120;
+  --ill-ink: #09090b;
+  --ill-ink-2: #27272a;
+  --ill-mid: #a1a1aa;
+  --ill-light: #e4e4e7;
+  --ill-paper: #ffffff;
+  --photo-filter: grayscale(100%) contrast(1.1);
 
   --slide-w: 1920px;
   --slide-h: 1080px;
+}
+
+/* 色彩主題系統（透過 <body data-theme="..."> 一鍵切換） */
+[data-theme="tech-blue"] {
+  --bg: #ffffff;
+  --surface-grad: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --obsidian-grad: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  --surface: #f8fafc;
+  --surface-alt: #eff6ff;
+  --border: #dbeafe;
+  --ink: #0f172a;
+  --ink-2: #1e293b;
+  --ink-body: #334155;
+  --ink-muted: #475569;
+  --ink-subtle: #64748b;
+  --footer-line: #1d4ed8;
+  --ill-ink: #1e3a8a;
+  --ill-ink-2: #2563eb;
+  --ill-mid: #93c5fd;
+  --ill-light: #dbeafe;
+  --photo-filter: saturate(0.92) contrast(1.05);
+}
+
+[data-theme="eco-green"] {
+  --bg: #fafaf9;
+  --surface-grad: linear-gradient(180deg, #fafaf9 0%, #f0fdf4 100%);
+  --obsidian-grad: linear-gradient(135deg, #166534 0%, #14532d 100%);
+  --surface: #f0fdf4;
+  --surface-alt: #dcfce7;
+  --border: #bbf7d0;
+  --ink: #14532d;
+  --ink-2: #166534;
+  --ink-body: #1f2937;
+  --ink-muted: #374151;
+  --ink-subtle: #4b5563;
+  --footer-line: #15803d;
+  --ill-ink: #14532d;
+  --ill-ink-2: #15803d;
+  --ill-mid: #86efac;
+  --ill-light: #dcfce7;
+  --photo-filter: saturate(0.9) contrast(1.04);
+}
+
+[data-theme="warm-craft"] {
+  --bg: #fdfbf7;
+  --surface-grad: linear-gradient(180deg, #fdfbf7 0%, #f5f0e8 100%);
+  --obsidian-grad: linear-gradient(135deg, #451a03 0%, #292524 100%);
+  --surface: #f5f0e8;
+  --surface-alt: #ede4d3;
+  --border: #e7dec8;
+  --ink: #292524;
+  --ink-2: #44403c;
+  --ink-body: #3f3f46;
+  --ink-muted: #57534e;
+  --ink-subtle: #78716c;
+  --footer-line: #b45309;
+  --ill-ink: #451a03;
+  --ill-ink-2: #b45309;
+  --ill-mid: #d6b88d;
+  --ill-light: #ede4d3;
+  --photo-filter: sepia(14%) saturate(0.95) contrast(1.04);
+}
+
+[data-theme="obsidian-dark"] {
+  --bg: #09090b;
+  --surface-grad: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+  --obsidian-grad: linear-gradient(135deg, #27272a 0%, #18181b 100%);
+  --surface: #18181b;
+  --surface-alt: #27272a;
+  --border: #3f3f46;
+  --ink: #fafafa;
+  --ink-2: #f4f4f5;
+  --ink-body: #d4d4d8;
+  --ink-muted: #a1a1aa;
+  --ink-subtle: #71717a;
+  --footer-line: #fafafa;
+  --ill-ink: #fafafa;
+  --ill-ink-2: #d4d4d8;
+  --ill-mid: #52525b;
+  --ill-light: #27272a;
+  --ill-paper: #09090b;
+  --photo-filter: grayscale(100%) contrast(1.15);
+}
+
+[data-theme="scifi-hud"] {
+  --bg: #030712;
+  --surface-grad: linear-gradient(180deg, #0b0f19 0%, #030712 100%);
+  --obsidian-grad: linear-gradient(135deg, #0b0f19 0%, #061224 100%);
+  --surface: #0b0f19;
+  --surface-alt: #0f172a;
+  --border: rgba(0, 240, 255, 0.35);
+  --ink: #f8fafc;
+  --ink-2: #00f0ff;
+  --ink-body: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --ink-subtle: #38bdf8;
+  --footer-line: #00f0ff;
+  --ill-ink: #00f0ff;
+  --ill-ink-2: #38bdf8;
+  --ill-mid: #1e293b;
+  --ill-light: #0f172a;
+  --ill-paper: #030712;
+  --photo-filter: grayscale(70%) hue-rotate(155deg) contrast(1.18);
+}
+
+[data-theme="cyber-violet"] {
+  --bg: #090514;
+  --surface-grad: linear-gradient(180deg, #140d26 0%, #090514 100%);
+  --obsidian-grad: linear-gradient(135deg, #2e1065 0%, #090514 100%);
+  --surface: #140d26;
+  --surface-alt: #1e1338;
+  --border: rgba(168, 85, 247, 0.38);
+  --ink: #faf5ff;
+  --ink-2: #c084fc;
+  --ink-body: #e9d5ff;
+  --ink-muted: #a78bfa;
+  --ink-subtle: #7c3aed;
+  --footer-line: #a855f7;
+  --ill-ink: #a855f7;
+  --ill-ink-2: #38bdf8;
+  --ill-mid: #3b0764;
+  --ill-light: #1e1338;
+  --ill-paper: #090514;
+  --photo-filter: saturate(1.05) contrast(1.12);
+}
+
+[data-theme="crimson-luxe"] {
+  --bg: #fcfaf8;
+  --surface-grad: linear-gradient(180deg, #fcfaf8 0%, #f7f2ef 100%);
+  --obsidian-grad: linear-gradient(135deg, #991b1b 0%, #450a0a 100%);
+  --surface: #f7f2ef;
+  --surface-alt: #f3e8e2;
+  --border: #e7d8d0;
+  --ink: #18181b;
+  --ink-2: #991b1b;
+  --ink-body: #3f3f46;
+  --ink-muted: #52525b;
+  --ink-subtle: #71717a;
+  --footer-line: #991b1b;
+  --ill-ink: #991b1b;
+  --ill-ink-2: #18181b;
+  --ill-mid: #fca5a5;
+  --ill-light: #f3e8e2;
+  --photo-filter: saturate(0.88) contrast(1.06);
 }
 
 /* 通用 5 階灰階遞進層級系統（供多卡並列與順序層級自動套用） */
