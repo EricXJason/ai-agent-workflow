@@ -99,6 +99,14 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
 6. **發布收尾**：`發布到master`（自動完成 README 同步、Squash 上線並清理短命功能分支）。
 7. **對外展示（選配）**：需要簡報時，說「幫我製作專案簡報與講稿」。
 
+### 4.1 簡報製作點餐指南（載體 × 色彩主題）
+
+對 AI 說「製作專案簡報」時，可用**一句話指定「載體＋主題」**（未指定則預設「簡潔模式＋黑白現代」，輸出於 `ppt/`；同專案做多套時輸出於 `ppt-<載體>-<主題>/`）：
+
+- **3 種載體（擇一，不混用）**：`簡潔模式`（純文字網格）、`插畫模式`（SVG 向量插畫）、`真實模式`（紀實攝影）。
+- **8 套內建色彩主題**：`monochrome`（黑白現代）、`tech-blue`（藍白現代）、`eco-green`（環保綠色）、`warm-craft`（暖沙大地）、`obsidian-dark`（極簡深色）、`scifi-hud`（科幻 HUD）、`cyber-violet`（紫黑未來）、`crimson-luxe`（酒紅精品）。
+- **參考 Canva 風格**：直接貼上 Canva 連結說「參考這份風格製作簡報：`<連結>`」（需先連線 Canva MCP），詳細色票定義見 `.agents/skills/presentation/references/themes.md`。
+
 ---
 
 ## 5. 跨 AI 工具使用指南（Antigravity / Claude Code / Codex）

@@ -111,3 +111,10 @@ description: >-
 ### 2.8 視覺載體與色彩主題系統（雙軸分離）
 - **嚴守單一載體原則**：每份簡報僅擇一載體貫穿全場——**簡潔模式**（純建築排版）、**插畫模式**（單一風格 SVG 向量插畫）或**真實模式**（紀實實景攝影），禁止將寫實照片與場景插畫混用於同一份簡報。
 - **主題一鍵切換**：透過 `<body data-theme="...">` 套用色彩與質感變數（預設 `monochrome` 黑白現代；內建 `tech-blue`、`eco-green`、`warm-craft`、`obsidian-dark`、`scifi-hud`、`cyber-violet`、`crimson-luxe`）。完整色票表與 Canva 參考匯入規則見 [themes.md](./references/themes.md)。
+
+### 2.9 輸出資料夾與檔案命名規範
+- **預設單一簡報資料夾**：`ppt/`（內含 `index.html`、`style.css`、`slides.js`、`script.md`、`speech.md`、`fonts/`，真實模式另含 `images/`）。
+- **同專案產出多套載體／主題時**：
+  - 講稿與結構真實來源（SSOT）維持在 `ppt/script.md` 與 `ppt/speech.md`，不重複散落。
+  - 各風格變體資料夾統一命名為 **`ppt-<載體>-<主題>/`**（僅區分載體時可簡寫為 `ppt-<載體>/`，例如 `ppt-illustrated/`、`ppt-real/`、`ppt-minimal-scifi-hud/`、`ppt-real-eco-green/`）。
+  - 每個簡報資料夾內部檔名固定一致：`index.html`、`style.css`、`slides.js`、`fonts/`、`images/`（若適用），確保開啟與匯出腳本 100% 通用。
