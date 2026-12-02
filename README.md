@@ -2,7 +2,7 @@
 
 > 一套可跨電腦、跨專案快速導入的 **AI 協作工程工作流與標準化開發規範系統**，專為 **Antigravity（Gemini）**、**Claude Code** 與 **OpenAI Codex** 設計。
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-111827.svg)](#)
+[![Version](https://img.shields.io/badge/version-v1.1.0-111827.svg)](#)
 [![Tools](https://img.shields.io/badge/AI%20Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-2563eb.svg)](#)
 
 這套工作流將軟體工程的架構底線、資安基準、Git 安全契約、系統分析逆向工程、QA 驗收與 HTML 簡報製作，沉澱為可重複複用的 **`AGENTS*.md` 憲法分層** 與 **`.agents/skills/` 模組化技能庫**，讓 AI Agent 在任何新舊專案中都能以一致的高品質標準協作，同時透過 `.gitignore` 隔離，**絕不污染業務專案的 Git 歷史**。
@@ -15,7 +15,7 @@
 - **跨工具零縫銜接**：`.agents/skills/` 為唯一實體技能目錄，`.claude/skills` 自動以軟連結對齊，`CLAUDE.md` 依專案類型動態 `@` 匯入前後端規範。
 - **安全隔離不污染專案**：自動將工作流本機資產加入目標專案 `.gitignore`，業務專案遠端倉庫完全乾淨。
 - **Git Hooks 主動守門**：內建 `.agents/hooks/`，自動攔截 `.env`、金鑰憑證、本機專用資產誤提交，並檢查 Conventional Commits 格式與移除 AI 署名痕跡。
-- **9 大工程級 Skills 隨插即用**：涵蓋系統分析、註解稽核、程式碼最佳化、後端資安、QA 驗收、Mermaid 圖表、Git 版控、HTML 簡報製作與教學模式。
+- **10 大工程級 Skills 隨插即用**：涵蓋系統分析、註解稽核、程式碼最佳化、後端資安、QA 驗收、Mermaid 圖表、Git 版控、HTML 簡報製作、Unity 開發與教學模式。
 
 ---
 
@@ -73,13 +73,13 @@ git clone https://github.com/EricXJason/ai-agent-workflow.git
 | `AGENTS-BACK.md` | **後端開發規範**：分層邊界、資料庫與交易一致性、錯誤處理與 API 契約 |
 | `CLAUDE.md` | **Claude Code 啟動入口**：依安裝參數動態 `@` 匯入適用本專案的規範檔 |
 | `AI-AGENT-WORKFLOW-GUIDE.md` | **人類操作白皮書**：完整指令對照與日常使用指南（AI 無須載入） |
-| `.agents/skills/` | **9 大跨工具標準 Skills**（唯一實體位置） |
+| `.agents/skills/` | **10 大跨工具標準 Skills**（唯一實體位置） |
 | `.agents/hooks/` | **Git Hooks 守衛**：防呆攔截機敏資訊與不合規 Commit |
 | `remote-install.sh` / `install.sh` | **遠端與本機一鍵安裝／升級腳本** |
 
 ---
 
-## 內建 9 大工程 Skills
+## 內建 10 大工程 Skills
 
 | Skill | 觸發指令 / 適用情境 | 核心能力 |
 |---|---|---|
@@ -91,6 +91,7 @@ git clone https://github.com/EricXJason/ai-agent-workflow.git
 | `presentation` | 製作／修改／匯出專案簡報時 | 1920×1080 單檔離線簡報（含演講講稿、PDF/PPTX/JPG/ZIP 匯出、字級與留白規範） |
 | `hud-mermaid` | 繪製架構圖、流程圖、ERD 時 | 全專案統一的深色 Sci-Fi HUD Mermaid 樣式與排版規範 |
 | `git-workflow` | 「開分支 / push分支 / 發布到master」等 | GitHub Flow 分支管理、防誤推 `master` 與發布前文件同步 |
+| `unity-dev` | 偵測到 Unity 專案進行 C# 開發時 | `.meta` 同步、Microsoft C# 命名、Zero-GC 效能與 `嚴格專案最佳化` 阻斷 |
 | `teaching-mode` | 「開啟 / 關閉開發教學模式」 | 漸進式引導與實作教學 |
 
 ---

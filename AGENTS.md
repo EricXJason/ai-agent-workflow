@@ -19,7 +19,7 @@
 | `AGENTS-BACK.md` | 後端 / 資料庫日常開發規範 | 含後端專案；後端開發讀取 |
 | `AGENTS-PROJECT.md` | 選用：本專案專屬的技術選擇、元件名稱、業務規則、Commit scope 清單 | 預設不建立；人類要求時才有 |
 | `CLAUDE.md` | Claude Code 啟動入口（`@` 匯入適用本專案的常駐檔） | 全類型專案；Claude 啟動載入 |
-| `.agents/skills/` | 跨工具標準 Skills（系統分析、註解、最佳化、驗收、教學、Mermaid、Git、簡報、後端資安基準） | 按需載入（`SKILL.md`）；**唯一實體位置**，`.claude/skills` 為軟連結 |
+| `.agents/skills/` | 跨工具標準 Skills（系統分析、註解、最佳化、驗收、教學、Mermaid、Git、簡報、後端資安基準、Unity） | 按需載入（`SKILL.md`）；**唯一實體位置**，`.claude/skills` 為軟連結 |
 | `.agents/hooks/` | Git hooks：擋機敏檔、金鑰內容、本機專用檔與不合格式的 Commit 訊息 | `git config core.hooksPath .agents/hooks` 啟用 |
 | `AI-AGENT-WORKFLOW-GUIDE.md` | 人類專屬操作白皮書（**AI 無須載入**） | 僅供人類閱讀 |
 
