@@ -2,9 +2,10 @@
 # ============================================================================
 # ai-agent-workflow 一鍵安裝與單向升級腳本
 # 用法：
-#   ./install.sh <目標專案路徑> [--all | --front | --back] [--update]
+#   ./install.sh <目標專案路徑> [--all | --front | --back | --unity] [--update]
 # 範例：
 #   ./install.sh "/Users/hsuche-cheng/Documents/my-app" --all
+#   ./install.sh "/Users/hsuche-cheng/Documents/my-game" --unity
 #   ./install.sh "/Users/hsuche-cheng/Documents/my-app" --update
 # ============================================================================
 set -euo pipefail
@@ -12,7 +13,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 if [[ $# -lt 1 ]]; then
-  echo "用法: $0 <目標專案路徑> [--all | --front | --back] [--update]"
+  echo "用法: $0 <目標專案路徑> [--all | --front | --back | --unity] [--update]"
   exit 1
 fi
 
@@ -21,6 +22,7 @@ shift
 
 USE_FRONT=false
 USE_BACK=false
+USE_UNITY=false
 IS_UPDATE=false
 
 for arg in "$@"; do
@@ -28,15 +30,17 @@ for arg in "$@"; do
     --all)   USE_FRONT=true; USE_BACK=true ;;
     --front) USE_FRONT=true ;;
     --back)  USE_BACK=true ;;
+    --unity) USE_UNITY=true ;;
     --update) IS_UPDATE=true ;;
     *) echo "未知參數: $arg"; exit 1 ;;
   esac
 done
 
-# 更新模式自動偵測現有專案已啟用的前後端規則
+# 更新模式自動偵測現有專案已啟用的特化規則
 if [[ "$IS_UPDATE" == true ]]; then
   [[ -f "$TARGET_DIR/AGENTS-FRONT.md" ]] && USE_FRONT=true
   [[ -f "$TARGET_DIR/AGENTS-BACK.md" ]] && USE_BACK=true
+  [[ -f "$TARGET_DIR/AGENTS-UNITY.md" ]] && USE_UNITY=true
 fi
 
 echo "▶ 安裝來源: $SCRIPT_DIR (v$(cat "$SCRIPT_DIR/VERSION"))"
@@ -50,7 +54,7 @@ rm -rf "$TARGET_DIR/.agents" "$TARGET_DIR/.claude"
 cp -a "$SCRIPT_DIR/.agents" "$TARGET_DIR/"
 cp -a "$SCRIPT_DIR/.claude" "$TARGET_DIR/"
 
-# 2. 按需複製前後端規則與動態生成 CLAUDE.md
+# 2. 按需複製特化規則與動態生成 CLAUDE.md
 {
   echo "@AGENTS.md"
   if [[ "$USE_FRONT" == true ]]; then
@@ -60,6 +64,10 @@ cp -a "$SCRIPT_DIR/.claude" "$TARGET_DIR/"
   if [[ "$USE_BACK" == true ]]; then
     cp -a "$SCRIPT_DIR/AGENTS-BACK.md" "$TARGET_DIR/"
     echo "@AGENTS-BACK.md"
+  fi
+  if [[ "$USE_UNITY" == true ]]; then
+    cp -a "$SCRIPT_DIR/AGENTS-UNITY.md" "$TARGET_DIR/"
+    echo "@AGENTS-UNITY.md"
   fi
 } > "$TARGET_DIR/CLAUDE.md"
 

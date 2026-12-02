@@ -1,13 +1,7 @@
----
-name: unity-dev
-description: >-
-  當專案為 Unity（偵測到 Assets/ 或 ProjectSettings/）並進行 C# 腳本撰寫、
-  MonoBehaviour 架構設計、Zero-GC 效能優化或 Unity 資產版控時使用。
----
+# AGENTS-UNITY.md | Unity 遊戲引擎特化規範
 
-# Unity 遊戲引擎特化規範 Skill
-
-適用 Unity 6+ 與 C# 遊戲架構。繼承全域 `AGENTS.md` 核心底線；註解底線見 `AGENTS.md` §5，完整 S～E 分級見 `comment-audit` Skill。
+> 更新日期: 2026-12-03
+> 適用: Unity 6+ 與 C# 遊戲架構。繼承 `AGENTS.md`；註解底線見 `AGENTS.md` §5，完整 S～E 分級見 `comment-audit` Skill。
 
 ## 0. 硬性禁令與資產規則
 
@@ -47,7 +41,7 @@ description: >-
 ## 4. 效能與記憶體（Zero-GC）
 
 - 禁止在 `Update`、`FixedUpdate`、`LateUpdate` 等高頻週期內使用 `new`、字串拼接、LINQ。
-- 子彈、特效、音效等高頻生成與銷毀物件，必須使用物件池（Object Pooling），禁止頻繁 `Instantiate` / `Destroy`。
+- 子彈、特效、音效等高頻生成與銷毀的物件，必須使用物件池（Object Pooling），禁止頻繁 `Instantiate` / `Destroy`。
 - `GetComponent`、`Find*`、`Camera.main` 的結果在 `Awake` / `Start` 快取，禁止在高頻週期重複呼叫。
 
 ## 5. 版控
@@ -58,4 +52,4 @@ description: >-
 
 ## 6. MCP
 
-分析場景階層、Prefab 依賴、Broken References 或 Assembly 依賴且環境具備 Unity MCP 時，主動建議啟用。
+分析場景階層、Prefab 依賴、Broken References 或 Assembly 依賴且環境具備 Unity MCP 時，主動建議啟用（見 `AGENTS.md` §6）。

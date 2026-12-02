@@ -15,7 +15,7 @@
 - **跨工具零縫銜接**：`.agents/skills/` 為唯一實體技能目錄，`.claude/skills` 自動以軟連結對齊，`CLAUDE.md` 依專案類型動態 `@` 匯入前後端規範。
 - **安全隔離不污染專案**：自動將工作流本機資產加入目標專案 `.gitignore`，業務專案遠端倉庫完全乾淨。
 - **Git Hooks 主動守門**：內建 `.agents/hooks/`，自動攔截 `.env`、金鑰憑證、本機專用資產誤提交，並檢查 Conventional Commits 格式與移除 AI 署名痕跡。
-- **10 大工程級 Skills 隨插即用**：涵蓋系統分析、註解稽核、程式碼最佳化、後端資安、QA 驗收、Mermaid 圖表、Git 版控、HTML 簡報製作、Unity 開發與教學模式。
+- **9 大工程級 Skills 隨插即用**：涵蓋系統分析、註解稽核、程式碼最佳化、後端資安、QA 驗收、Mermaid 圖表、Git 版控、HTML 簡報製作與教學模式。
 
 ---
 
@@ -39,7 +39,10 @@ curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/master
 # 僅後端專案
 curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/master/remote-install.sh | bash -s -- --back
 
-# 僅核心規範（不載入前後端特化規則）
+# Unity 遊戲專案
+curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/master/remote-install.sh | bash -s -- --unity
+
+# 僅核心規範（不載入特化規則）
 curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/master/remote-install.sh | bash
 ```
 
@@ -71,15 +74,16 @@ git clone https://github.com/EricXJason/ai-agent-workflow.git
 | `AGENTS.md` | **全域核心憲法**：優先級、零幻覺原則、日常工程底線、GitHub Flow 安全契約、註解底線 |
 | `AGENTS-FRONT.md` | **前端開發規範**：元件拆分、狀態管理、API Service 慣例與無障礙設計底線 |
 | `AGENTS-BACK.md` | **後端開發規範**：分層邊界、資料庫與交易一致性、錯誤處理與 API 契約 |
+| `AGENTS-UNITY.md` | **Unity 開發規範**：`.meta` 同步、Microsoft C# 命名、Zero-GC 效能與資產版控 |
 | `CLAUDE.md` | **Claude Code 啟動入口**：依安裝參數動態 `@` 匯入適用本專案的規範檔 |
 | `AI-AGENT-WORKFLOW-GUIDE.md` | **人類操作白皮書**：完整指令對照與日常使用指南（AI 無須載入） |
-| `.agents/skills/` | **10 大跨工具標準 Skills**（唯一實體位置） |
+| `.agents/skills/` | **9 大跨工具標準 Skills**（唯一實體位置） |
 | `.agents/hooks/` | **Git Hooks 守衛**：防呆攔截機敏資訊與不合規 Commit |
 | `remote-install.sh` / `install.sh` | **遠端與本機一鍵安裝／升級腳本** |
 
 ---
 
-## 內建 10 大工程 Skills
+## 內建 9 大工程 Skills
 
 | Skill | 觸發指令 / 適用情境 | 核心能力 |
 |---|---|---|
@@ -91,7 +95,6 @@ git clone https://github.com/EricXJason/ai-agent-workflow.git
 | `presentation` | 製作／修改／匯出專案簡報時 | 1920×1080 單檔離線簡報（含演講講稿、PDF/PPTX/JPG/ZIP 匯出、字級與留白規範） |
 | `hud-mermaid` | 繪製架構圖、流程圖、ERD 時 | 全專案統一的深色 Sci-Fi HUD Mermaid 樣式與排版規範 |
 | `git-workflow` | 「開分支 / push分支 / 發布到master」等 | GitHub Flow 分支管理、防誤推 `master` 與發布前文件同步 |
-| `unity-dev` | 偵測到 Unity 專案進行 C# 開發時 | `.meta` 同步、Microsoft C# 命名、Zero-GC 效能與 `嚴格專案最佳化` 阻斷 |
 | `teaching-mode` | 「開啟 / 關閉開發教學模式」 | 漸進式引導與實作教學 |
 
 ---
