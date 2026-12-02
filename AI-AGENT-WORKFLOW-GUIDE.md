@@ -14,7 +14,7 @@
 
 | 層級 | 載入時機 | 適合放置的內容 | 對應檔案 |
 | :--- | :--- | :--- | :--- |
-| **Rules（常駐契約）** | **每一輪對話強制載入** | 語言規範、資安與零幻覺底線、本機資產守衛、日常寫碼規範、常駐 Git 安全契約（禁止直接改 `master`／禁止自主 push／原子 Commit） | `AGENTS.md`、`AGENTS-FRONT.md`、`AGENTS-BACK.md`、`CLAUDE.md` |
+| **Rules（常駐契約）** | **每一輪對話強制載入** | 語言規範、資安與零幻覺底線、本機資產守衛、日常寫碼規範、常駐 Git 安全契約（禁止直接改 `master`／禁止自主 push／原子 Commit） | `AGENTS.md`、`AGENTS-FRONT.md`、`AGENTS-BACK.md`、`AGENTS-UNITY.md`、`CLAUDE.md` |
 | **Skills（具體動作）** | **平時僅保留索引，觸發任務才讀全文** | 多步驟 SOP（系統分析、註解稽核、代碼最佳化、功能驗收、教學模式、GitHub Flow 操作、簡報製作、Mermaid 樣式範本） | `.agents/skills/<name>/SKILL.md` |
 
 ---
@@ -23,10 +23,11 @@
 
 ```text
 <專案根目錄>/
-├── AI-GUIDE.md                 # 本白皮書（僅供人讀，AI 不主動載入）
+├── AI-AGENT-WORKFLOW-GUIDE.md  # 本白皮書（僅供人讀，AI 不主動載入）
 ├── AGENTS.md                   # 全域核心憲法（全類型專案通用；瘦身版）
 ├── AGENTS-FRONT.md             # 前端日常規範（含前端的專案才保留）
 ├── AGENTS-BACK.md              # 後端日常規範（含後端的專案才保留）
+├── AGENTS-UNITY.md             # Unity 日常規範（Unity 專案才保留）
 ├── CLAUDE.md                   # Claude Code 啟動入口（僅 @ 匯入本專案適用的常駐檔）
 ├── .agents/skills/             # 跨工具標準 Skills 庫（實體檔存放處）
 │   ├── system-analysis/        # 專案系統分析建立 / 更新（含 docs 規格書排序範本）
@@ -37,8 +38,7 @@
 │   ├── hud-mermaid/            # Sci-Fi HUD 深色 Mermaid 圖表範本
 │   ├── git-workflow/           # GitHub Flow 版控與發布一條龍
 │   ├── presentation/           # 兩階段專案簡報與簡潔黑白風格規範
-│   ├── security-baseline/      # 後端認證、Token、密碼、CORS、容器化標準（有後端才安裝）
-│   └── unity-dev/              # Unity 專案規範（Unity 專案才安裝）
+│   └── security-baseline/      # 後端認證、Token、密碼、CORS、容器化標準（有後端才安裝）
 ├── .agents/hooks/              # Git hooks：擋機敏檔、金鑰、本機檔與錯誤的 Commit 格式（git config core.hooksPath .agents/hooks）
 └── .claude/skills              # 軟連結 -> ../.agents/skills（讓 Claude Code 共用）
 ```
@@ -137,9 +137,10 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
 | `AGENTS.md` | 核心規則 | 一律保留 |
 | `AGENTS-FRONT.md` | 前端規則 | 沒有前端就刪 |
 | `AGENTS-BACK.md` | 後端規則 | 沒有後端就刪 |
+| `AGENTS-UNITY.md` | Unity 規則 | 不是 Unity 專案就刪 |
 | `CLAUDE.md` | Claude Code 入口 | 刪掉沒有的規則檔那一行 |
 | `AI-AGENT-WORKFLOW-GUIDE.md` | 本手冊（AI Agent 工作流指導書） | 一律保留 |
-| `.agents/` | Skills（含簡報通用引擎 `assets/`）與 commit 檢查 hooks | 沒有後端可刪 `skills/security-baseline`；不是 Unity 可刪 `skills/unity-dev` |
+| `.agents/` | Skills（含簡報通用引擎 `assets/`）與 commit 檢查 hooks | 沒有後端可刪 `skills/security-baseline` |
 | `.claude/` | 內含 `skills` 捷徑，指向 `.agents/skills` | 一律保留 |
 | `.gitignore` | 排除以上檔案與 `.env` | 記得將上述工作流檔案與 `.env` 列入新專案 `.gitignore` |
 
