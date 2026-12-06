@@ -3,9 +3,10 @@
 # 腳本名稱: pre-commit
 # 用途: 提交前強制擋下機敏檔案與金鑰，不依賴 AI 是否記得規則。
 #   1. 暫存區出現 .env（.env.example 除外）、私鑰、憑證檔就中止。
-#   2. 暫存的新增內容出現私鑰標頭或常見雲端金鑰格式就中止。
+#   2. 暫存的新增內容出現私鑰標頭、常見雲端／平臺金鑰格式，或「名稱像機敏值且寫死實際內容」的指派就中止。
 #   3. 暫存區出現本機專用 AI 資產與文檔（AGENTS*.md、CLAUDE.md 等）就中止。
 # 執行時機: git commit 前由 Git 自動執行（git config core.hooksPath .agents/hooks）。
+# 排除誤判: 該行結尾加上 allow-secret 標記（例如測試用假值：password = "test-value-0000" # allow-secret）。
 # 覆寫方式: 確認誤判時可用 git commit --no-verify 略過，但必須先由人類確認。
 # ============================================================================
 set -e
@@ -18,7 +19,7 @@ BLOCKED=""
 while IFS= read -r file; do
     base=$(basename "${file}")
     case "${base}" in
-        .env.example) ;;
+        .env.example|.env.sample|.env.template) ;;
         .env|.env.*|*.pem|*.key|*.p12|*.pfx|*.jks|id_rsa|id_ed25519|credentials.json|service-account*.json)
             BLOCKED="${BLOCKED}\n  機敏檔案：${file}" ;;
     esac
@@ -28,13 +29,21 @@ while IFS= read -r file; do
     esac
 done <<< "${FILES}"
 
-# 第二步：新增內容檢查（只看加進來的行）
-PATTERN='-----BEGIN ([A-Z]+ )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9_-]{32,}|ghp_[A-Za-z0-9]{36}|xox[bp]-[A-Za-z0-9-]{20,}'
-HITS=$(git diff --cached -U0 | grep -E '^\+' | grep -vE '^\+\+\+' | grep -E -- "${PATTERN}" | cut -c1-80 || true)
+# 第二步：新增內容檢查（只看加進來的行；略過標有 allow-secret 的行）
+ADDED=$(git diff --cached -U0 | grep -E '^\+' | grep -vE '^\+\+\+' | grep -v 'allow-secret' || true)
+
+# 2-1 已知格式的金鑰
+PATTERN='-----BEGIN ([A-Z]+ )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9_-]{32,}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50,}|xox[abprs]-[A-Za-z0-9-]{20,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'
+HITS=$(printf '%s\n' "${ADDED}" | grep -E -- "${PATTERN}" | cut -c1-80 || true)
 [ -n "${HITS}" ] && BLOCKED="${BLOCKED}\n  疑似金鑰內容：\n${HITS}"
+
+# 2-2 名稱像機敏值、右邊是 16 字元以上的實際內容（${VAR}、<placeholder>、changeme、example 視為佔位，不擋）
+ASSIGN='(secret|passw(or)?d|api[_-]?key|access[_-]?key|private[_-]?key|token)[A-Za-z0-9_.-]*[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9+/_=-]{16,}'
+HITS2=$(printf '%s\n' "${ADDED}" | grep -iE -- "${ASSIGN}" | grep -viE '\$\{|<[a-z_ -]+>|changeme|change-me|example|placeholder|your[_-]|xxxx|\*{4,}' | cut -c1-80 || true)
+[ -n "${HITS2}" ] && BLOCKED="${BLOCKED}\n  疑似寫死的機敏設定：\n${HITS2}"
 
 if [ -n "${BLOCKED}" ]; then
     echo -e "❌ 提交已中止：${BLOCKED}"
-    echo "   請移出暫存區（git restore --staged <檔案>）；確認是誤判再由人類決定是否 --no-verify。"
+    echo "   請移出暫存區（git restore --staged <檔案>）；測試用假值可在該行加 allow-secret；確認是誤判再由人類決定是否 --no-verify。"
     exit 1
 fi
