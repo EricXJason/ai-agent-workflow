@@ -703,15 +703,25 @@
       `;
     }).join('');
 
+    // 各頁講稿開頭的「【N 分 M 秒】」加總成全場預估時間
+    const totalSeconds = slides.reduce((sum, slide) => {
+      const label = (slide.dataset.notes || '').match(/^【([^】]+)】/);
+      if (!label) return sum;
+      const minutes = label[1].match(/(\d+(?:\.\d+)?)\s*分/);
+      const seconds = label[1].match(/(\d+(?:\.\d+)?)\s*秒/);
+      return sum + (minutes ? parseFloat(minutes[1]) * 60 : 0) + (seconds ? parseFloat(seconds[1]) : 0);
+    }, 0);
+    const totalTimeText = `${Math.floor(totalSeconds / 60)} 分 ${Math.round(totalSeconds % 60)} 秒`;
+
     scriptPrintView.innerHTML = `
       <header class="sp-header">
         <div>
-          <h1 class="sp-title">智能烘焙坊營運系統｜專題演講講稿</h1>
-          <div class="sp-sub">Smart Bakery OS ・ 製作人：許哲誠 ・ 共 ${slides.length} 頁</div>
+          <h1 class="sp-title">${escapeHtml(getDeckBaseName())}｜演講講稿</h1>
+          <div class="sp-sub">共 ${slides.length} 頁</div>
         </div>
       </header>
       <div class="sp-summary">
-        <strong>時間配置（目標 20 分鐘內）：</strong>Demo 前簡報（封面 ～ P08）約 3 分 40 秒 ＋ 實機操作 Demo 約 15 分 30 秒 ＋ Demo 後收尾與 Q&amp;A 約 50 秒。
+        <strong>預估總時間：</strong>${escapeHtml(totalTimeText)}（各頁預估時間加總）。
       </div>
       ${itemsHtml}
     `;

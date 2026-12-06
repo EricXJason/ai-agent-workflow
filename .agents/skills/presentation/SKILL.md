@@ -7,6 +7,8 @@ description: >-
 
 # 專案簡報製作與風格 Skill
 
+> **以程式為準**：快捷鍵、轉場與匯出行為的真實來源是 `assets/slides.js` 與 `assets/style.css`；本文與程式不一致時，以程式為準並回頭修正本文，不要反過來改程式去配合文字。
+
 本 Skill 定義專案簡報的兩階段製作流程與通用技術架構；支援多風格擴充，未特別指定風格時，預設採用 **「簡潔黑白風格」**（請讀取 [monochrome-modern.md](./references/monochrome-modern.md) 取得完整視覺規範）。
 
 ## 0. 可用風格索引（Style Registry）
@@ -31,7 +33,7 @@ description: >-
 1. **集中於 `ppt/` 目錄、HTML/CSS/JS 抽離且 100% 離線零框架**：簡報相關檔案（`ppt/index.html`、`ppt/style.css`、`ppt/slides.js`、`ppt/script.md`、`ppt/speech.md` 手機閱讀純講稿版、本地字體 `ppt/fonts/` 與圖片資源）一律集中於根目錄 `ppt/`；開新專案簡報時，**必須**直接從本 Skill 的 `assets/` 複製通用引擎（`slides.js`、`style.css`、`fonts/`）並以 `assets/template.html` 為基底改寫為 `ppt/index.html`（嚴禁從零手寫封面頂部、頁尾、結束頁或控制列外殼），只客製化內容頁版面樣式（每頁可在 `<section class="slide">` 上以 `data-tr` / `data-dur` 指定智慧轉場）。必須以純 HTML + CSS + Vanilla JS 實作，**嚴禁使用任何前端框架（React/Vue/Angular 等）、建置打包工具或連網外部資源（包含 Google Fonts CDN）**；字體必須下載至 `ppt/fonts/` 並透過本地 `@font-face` 與離線 Base64 子集字體內嵌腳本載入，且 `.slide` 必須直接宣告 `font-family`，確保在任何電腦與作業系統打開及匯出圖片皆 100% 一致。
 2. **套用選定風格**：依使用者指定風格讀取對應規範；未指定時預設讀取並套用 **「簡潔黑白風格」**（[monochrome-modern.md](./references/monochrome-modern.md)）。
 3. **100% 雙檔同步與名稱一致（SSOT）**：
-   - HTML `<title>` **必須**直接填入階段一 `.md` 定義的簡報名稱（例如 `<title>智能烘焙坊營運系統</title>`），使 `getDeckBaseName()` 直接取得 `<簡報名稱>` 作為全套匯出檔名前綴（詳見 §2.4）。
+   - HTML `<title>` **必須**直接填入階段一 `.md` 定義的簡報名稱（例如 `<title>專案簡報名稱</title>`），使 `getDeckBaseName()` 直接取得 `<簡報名稱>` 作為全套匯出檔名前綴（詳見 §2.4）。
    - `ppt/index.html` 中每一頁的投影片文字與 `<section class="slide" data-notes="...">` 必須與已定稿的 `ppt/script.md` 一字不差完全同步；同時產出／同步 `ppt/speech.md`（去除投影片條列與表格，僅留每頁秒數與純口語講稿，方便傳至手機看稿）。
 
 ## 2. 通用技術架構與互動規範
@@ -61,11 +63,11 @@ description: >-
 
 | 匯出格式 | 檔名格式 | 範例 |
 |---|---|---|
-| PPTX | `${baseName}_簡報.pptx` | `智能烘焙坊營運系統_簡報.pptx` |
-| 簡報 PDF | `${baseName}_簡報.pdf`（瀏覽器列印對話框顯示） | `智能烘焙坊營運系統_簡報.pdf` |
-| 講稿 PDF | `${baseName}_演講講稿.pdf`（瀏覽器列印對話框顯示） | `智能烘焙坊營運系統_演講講稿.pdf` |
-| 當頁 JPG | `${baseName}_P${零填充頁碼}.jpg` | `智能烘焙坊營運系統_P01.jpg` |
-| 全部圖片 ZIP | `${baseName}_簡報圖片.zip`（ZIP 內為 `P01.jpg`, `P02.jpg`…） | `智能烘焙坊營運系統_簡報圖片.zip` |
+| PPTX | `${baseName}_簡報.pptx` | `專案簡報名稱_簡報.pptx` |
+| 簡報 PDF | `${baseName}_簡報.pdf`（瀏覽器列印對話框顯示） | `專案簡報名稱_簡報.pdf` |
+| 講稿 PDF | `${baseName}_演講講稿.pdf`（瀏覽器列印對話框顯示） | `專案簡報名稱_演講講稿.pdf` |
+| 當頁 JPG | `${baseName}_P${零填充頁碼}.jpg` | `專案簡報名稱_P01.jpg` |
+| 全部圖片 ZIP | `${baseName}_簡報圖片.zip`（ZIP 內為 `P01.jpg`, `P02.jpg`…） | `專案簡報名稱_簡報圖片.zip` |
 
 **`baseName` 取值規則**（`getDeckBaseName()` 函式）：
 1. 讀取 `document.title`（即 `<title>` 定義的 `<簡報名稱>`）

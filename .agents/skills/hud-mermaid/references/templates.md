@@ -1,4 +1,6 @@
-# Sci-Fi HUD Mermaid 範本
+# Mermaid 範本（HUD 與 neutral 兩種風格）
+
+以下 §1、§2 為 **HUD 風格**；§3 為 **neutral 風格**。同一專案只選一種。
 
 ## 1. Flowchart 範本
 
@@ -45,6 +47,26 @@ flowchart LR
   },
   'themeCSS': '.er.relationshipLabelBox { fill: none !important; stroke: none !important; display: none !important; } .er.relationshipLabel { fill: #ffffff !important; color: #ffffff !important; } rect, .node rect, rect.actor { rx: 0px !important; ry: 0px !important; }'
 }}%%
+erDiagram
+    TABLE_A ||--o{ TABLE_B : "關係說明"
+```
+````
+
+## 3. neutral 風格範本
+
+使用 Mermaid 內建的 `neutral` 主題，不指定背景色，在 GitHub 淺色與深色主題下都能閱讀。
+
+````markdown
+```mermaid
+%%{init: { 'theme': 'neutral', 'flowchart': { 'curve': 'linear' } }}%%
+flowchart LR
+    A["起點步驟"] -->|"連線說明"| B["終點步驟"]
+```
+````
+
+````markdown
+```mermaid
+%%{init: { 'theme': 'neutral' }}%%
 erDiagram
     TABLE_A ||--o{ TABLE_B : "關係說明"
 ```

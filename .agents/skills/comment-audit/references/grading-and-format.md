@@ -18,10 +18,10 @@
 | 等級 | 檔案類型 | 頂部 Header | 方法註解 |
 | :--- | :--- | :--- | :--- |
 | **S 資安** | 過濾鏈與安全設定、Token 簽發與驗證、認證 Controller／Service、密碼雜湊、攔截器、路由守衛、CORS／CSRF／Cookie 設定、機敏設定綁定 | 完整寫出：請求經過的順序、每個開關（CORS、CSRF、Session、Cookie 屬性）開或關的理由、Token 內容與有效期、失敗時的回應與前端反應、密鑰來源 | 每個方法逐步寫流程（第一步…第二步…），每一行安全相關設定旁加 `[Why]:` |
-| **A 核心邏輯** | Controller、Service、Facade、Repository、Component、前端 Service／Hook／Context、Unity 核心腳本 | 完整三行（責任、聯動、邊界） | 每個方法都寫具體意義；`@param`／`@return` 在語意不自明時加 |
-| **B 一般** | Entity、DTO、UI 元件、Util、型別、Mapper、範本、樣式 | 至少兩行（責任、聯動） | 每個方法都寫；欄位只對不自明者註解 |
+| **A 核心邏輯** | Controller、Service、Facade、Repository、Component、前端 Service／Hook／Context、Unity 核心腳本 | 完整三行（責任、聯動、邊界） | 每個公開方法都寫具體意義（private 不自明者才寫）；`@param`／`@return` 在語意不自明時加 |
+| **B 一般** | Entity、DTO、UI 元件、Util、型別、Mapper、範本、樣式 | 至少兩行（責任、聯動） | 公開方法都寫、private 不自明者才寫；欄位只對不自明者註解 |
 | **C 測試** | 單元、整合、E2E | 一行（測試對象） | 測試名稱或 `@DisplayName` 表達情境與預期；輔助方法要寫說明 |
-| **D 設定與腳本** | `properties`、`yml`、`Dockerfile`、`pom.xml`、workflow、shell、SQL | 頂部說明用途與覆寫方式 | 設定檔採分組註解；SQL 以 `COMMENT ON TABLE／COLUMN` 註記每張表與每個欄位 |
+| **D 設定與腳本** | `properties`、`yml`、`Dockerfile`、`pom.xml`、workflow、shell、SQL | 頂部說明用途與覆寫方式 | 設定檔採分組註解；SQL 依方言註記每張表與每個欄位（MySQL／MariaDB／TiDB：`CREATE TABLE` 內的 `COMMENT=` 與欄位 `COMMENT`；PostgreSQL／Oracle：`COMMENT ON`） |
 | **E 免註解** | `package.json`、`angular.json`、lock 檔、自動生成檔 | 無 | 說明改寫在對應 `docs/` 規格書 |
 
 ## 3. 設定檔「分組註解」範例

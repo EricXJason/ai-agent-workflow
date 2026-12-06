@@ -69,6 +69,6 @@
 ## 6. 核心規則
 
 - **平坦化與單一職責**：規格書直接置於 `docs/` 根目錄，禁止包裝子目錄，推送遠端；禁止跨檔重複敘述或複製大表。
-- **As-Is 原則**：`development-plan.md` 是開發前的 Why/What；規格書是開發後的 How/As-Is，內容 100% 來自實體代碼。起步期尚無規格書屬正常，禁止憑空捏造；尚未實作的項目標註「⚠️【尚未規劃】」。
-- **change-log**：代碼修改完成並原子 Commit 後，取得該 Commit Hash，再於 `docs/change-log.md` 頂端寫入繁中摘要與 Hash（此檔不入版控，不產生新 Commit）。尚未初始化 Git 時，Hash 欄標註「無」。
+- **As-Is 原則**：`development-plan.md` 是開發前的 Why/What；規格書是開發後的 How/As-Is，內容 100% 來自實體代碼。起步期尚無規格書屬正常，禁止憑空捏造；尚未實作的項目預設標註「⚠️【尚未規劃】」（專案可在 `AGENTS-PROJECT.md` 改為只寫已實作內容，未實作項目追蹤於 `development-plan.md`）。
+- **change-log**：代碼修改完成並原子 Commit 後，取得該 Commit Hash，再於 `docs/change-log.md` 頂端寫入繁中摘要與 Hash（此檔不入版控，不產生新 Commit）。`發布到master` 會 squash 並刪除功能分支，原提交 Hash 隨之失效，因此發布完成後由 `git-workflow` Skill 把該分支條目的 Hash 回填為 `master` 上的新提交 Hash。尚未初始化 Git 時，Hash 欄標註「無」。
 - **README.md**：平時開發禁止修改；只在下達 `發布到master`（觸發 `git-workflow` Skill）時全量生成或更新（結構順序依專案實際適用項目排列：Badges → 摘要與體驗連結 → 系統架構圖 → 技術選型與 ADR → 完整 ERD → RESTful API 路由矩陣 → 目錄拓撲 → 環境變數對照表 → 本機建置與測試）。

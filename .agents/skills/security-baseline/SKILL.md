@@ -20,9 +20,9 @@ description: >-
 
 ## 2. 認證與 Token
 
-- **雙 Token**：Access Token 5～15 分鐘、無狀態、Bearer 傳送；Refresh Token 7～14 天，只放 `HttpOnly; Secure; SameSite=Strict` Cookie，僅供換發端點使用。
-- **輪替與吊銷**：每次換發作廢舊 Token 並簽發新 Token；已作廢 Token 再被使用視為重放攻擊，作廢該使用者所有活躍 Token。登出或資安事件時主動吊銷。Token 狀態儲存於 Redis 或資料庫（如 `refresh_tokens` 表），由專案選定並記載於資安規格。
-- **密碼**：使用 Argon2id，禁止 MD5、SHA 或單用 bcrypt。
+- **雙 Token**：Access Token 5～15 分鐘、無狀態、Bearer 傳送；Refresh Token 7～14 天，只放 `HttpOnly; Secure` Cookie，僅供換發端點使用。`SameSite` 依部署決定：前後端同站（同一個註冊網域）用 `Strict`；前後端在不同網域（例如 `pages.dev` 與 `onrender.com`）必須用 `None`（搭配 `Secure`），換發端點限定 `POST` 並以 CORS 明確白名單與 Origin 檢查補強。兩種設定都由環境變數控制，並在資安註解寫明選擇理由。
+- **輪替與吊銷**：每次換發作廢舊 Token 並簽發新 Token；已作廢 Token 再被使用視為重放攻擊，作廢該使用者所有活躍 Token。登出或資安事件時主動吊銷。Token 狀態儲存於 Redis 或資料庫（如 `refresh_tokens`、`revoked_tokens` 表），由專案選定並記載於資安規格；**不可只放程序記憶體**，否則平臺休眠重啟或多個實例時，登出與輪替紀錄會消失。
+- **密碼**：新系統使用 Argon2id（OWASP 建議的最低參數為記憶體 19 MiB、迭代 2、平行度 1，或同等強度的組合；依實際主機實測登入耗時調整，參數放設定檔）。禁止 MD5、SHA 系列等單次雜湊；bcrypt 僅限既有系統相容，work factor 至少 10。
 - **CORS**：前端走同源反向代理時關閉 CORS 並在註解寫明理由；需要跨網域時用明確白名單（禁止 `*`），並同步更新資安規格。
 
 ## 3. 郵件

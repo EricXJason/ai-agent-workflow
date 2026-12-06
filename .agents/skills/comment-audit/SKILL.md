@@ -17,9 +17,9 @@ description: >-
 1. **盤點目標檔案**：掃描專案原始碼、範本 HTML、樣式 SCSS、SQL、shell、設定檔（`.properties`、`.yml`、`.env.example`、Dockerfile、compose）。
 2. **逐檔檢查四項標準**：
    - **檔頭摘要**：每個檔案頂部都有摘要（說明做什麼，而非檔名翻譯），並符合 S / A / B / C / D 分級要求（JSON 等不支援註解的檔案改寫在對應 `docs/`）。
-   - **方法說明**：每一個方法與函式（含 private、Mapper/Repository 介面、測試輔助方法、常數型箭頭函式）都有具體說明（做什麼、何時被呼叫、回傳什麼），禁止「取得資料」「處理事件」等空話。測試案例以 `@DisplayName`／測試名稱表達情境與預期即可。
+   - **方法說明**：公開介面與核心邏輯（Controller、Service、Repository／Mapper 介面、前端 Service、S 級檔案內所有方法）的每個方法都有具體說明（做什麼、何時被呼叫、回傳什麼）；private 輔助、箭頭回呼與測試輔助，名稱已自明者可省略，不自明者必須寫。**重述程式碼的空話（「取得資料」「建構子注入」「處理事件」）一律視為缺陷，刪除或改寫成程式看不出來的資訊。**測試案例以 `@DisplayName`／測試名稱表達情境與預期即可。
    - **資安 S 級達標**：過濾鏈、Token、認證、密碼雜湊、攔截器、路由守衛、CORS/CSRF/Cookie、機敏設定綁定等檔案，必須寫出請求順序、每個安全開關理由（`[Why]:`）、Token 內容與有效期、失敗回應與密鑰來源。
-   - **設定檔分組註解**：`properties`、`yml`、`.env.example` 一律採區塊分組註解；SQL 以 `COMMENT ON TABLE／COLUMN` 註記每張表與每個欄位。
+   - **設定檔分組註解**：`properties`、`yml`、`.env.example` 一律採區塊分組註解；SQL 依資料庫方言註記每張表與每個欄位（MySQL／MariaDB／TiDB 在 `CREATE TABLE` 內用 `COMMENT=` 與欄位 `COMMENT`；PostgreSQL／Oracle 用 `COMMENT ON TABLE／COLUMN`）。
 3. **一致性與正名校對**：
    - 確認註解與現有程式邏輯完全一致（發現不符視為缺陷，當場修正）。
    - 若曾發生模組或規格改名，全域搜尋舊名稱並一併更新註解。
