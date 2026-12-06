@@ -1,6 +1,3 @@
-<!-- Claude Code 入口：只匯入常駐規則；規則內容在 AGENTS*.md，Skills 在 .claude/skills -> ../.agents/skills。本專案另匯入 AGENTS-PROJECT.md。 -->
+<!-- 本工作流來源 repo 自己的 Claude Code 入口：只匯入通用規範 -->
 
 @AGENTS.md
-@AGENTS-FRONT.md
-@AGENTS-BACK.md
-@AGENTS-PROJECT.md
