@@ -1,0 +1,22 @@
+# 工作流回歸測試：每次推送與 PR 都跑 tests/run.sh（安裝腳本、hooks、規範檢查腳本）
+name: Workflow Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # [Why]: 腳本需同時相容 macOS 內建的 bash 3.2 與 Linux 的 bash 5
+        os: [ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "ci"
+          bash tests/run.sh
