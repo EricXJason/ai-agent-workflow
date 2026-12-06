@@ -14,7 +14,7 @@
 
 | 層級 | 載入時機 | 適合放置的內容 | 對應檔案 |
 | :--- | :--- | :--- | :--- |
-| **Rules（常駐契約）** | **每一輪對話強制載入** | 語言規範、資安與零幻覺底線、本機資產守衛、日常寫碼規範、常駐 Git 安全契約（禁止直接改 `master`／禁止自主 push／原子 Commit） | `AGENTS.md`、`AGENTS-FRONT.md`、`AGENTS-BACK.md`、`AGENTS-UNITY.md`、`CLAUDE.md` |
+| **Rules（常駐契約）** | **每一輪對話強制載入** | 語言規範、資安與零幻覺底線、本機資產守衛、日常寫碼規範、常駐 Git 安全契約（禁止直接改 `master`／禁止自主 push／原子 Commit） | `AGENTS.md`、`AGENTS-FRONT.md`、`AGENTS-UI-ADMIN.md`（選用）、`AGENTS-BACK.md`、`AGENTS-UNITY.md`、`AGENTS-PROJECT.md`（專案專屬）、`CLAUDE.md` |
 | **Skills（具體動作）** | **平時僅保留索引，觸發任務才讀全文** | 多步驟 SOP（系統分析、註解稽核、代碼最佳化、功能驗收、教學模式、GitHub Flow 操作、簡報製作、Mermaid 樣式範本） | `.agents/skills/<name>/SKILL.md` |
 
 ---
@@ -25,9 +25,11 @@
 <專案根目錄>/
 ├── AI-AGENT-WORKFLOW-GUIDE.md  # 本白皮書（僅供人讀，AI 不主動載入）
 ├── AGENTS.md                   # 全域核心憲法（全類型專案通用；瘦身版）
-├── AGENTS-FRONT.md             # 前端日常規範（含前端的專案才保留）
+├── AGENTS-FRONT.md             # 前端通用原則（含前端的專案才保留）
+├── AGENTS-UI-ADMIN.md          # 選用：後台／管理系統介面預設組合（面向訪客的網站不需要）
 ├── AGENTS-BACK.md              # 後端日常規範（含後端的專案才保留）
 ├── AGENTS-UNITY.md             # Unity 日常規範（Unity 專案才保留）
+├── AGENTS-PROJECT.md           # 專案專屬：共用元件名稱、commit-scopes、規則例外（install.sh --project 建立範本）
 ├── CLAUDE.md                   # Claude Code 啟動入口（僅 @ 匯入本專案適用的常駐檔）
 ├── .agents/skills/             # 跨工具標準 Skills 庫（實體檔存放處）
 │   ├── system-analysis/        # 專案系統分析建立 / 更新（含 docs 規格書排序範本）
@@ -40,10 +42,12 @@
 │   ├── presentation/           # 兩階段專案簡報與簡潔黑白風格規範
 │   └── security-baseline/      # 後端認證、Token、密碼、CORS、容器化標準（有後端才安裝）
 ├── .agents/hooks/              # Git hooks：擋機敏檔、金鑰、本機檔與錯誤的 Commit 格式（git config core.hooksPath .agents/hooks）
+├── .agents/scripts/check.sh    # 規範自動檢查：把可機械驗證的規則交給工具，而不是靠 AI 記得
+├── .agents/.workflow-manifest  # 本工具管理的項目清單（升級時據此清除已淘汰項目，不會碰專案自己的檔案）
 └── .claude/skills              # 軟連結 -> ../.agents/skills（讓 Claude Code 共用）
 ```
 
-> **自包含設計**：所有通用規則與 Skills 皆直接存放在專案內的 `.agents/` 與根目錄 `AGENTS*.md`，不依賴任何外部資料夾；換電腦或開新專案時，直接複製這包檔案過去即可使用。
+> **自包含設計**：所有通用規則與 Skills 皆直接存放在專案內的 `.agents/` 與根目錄 `AGENTS*.md`，不依賴任何外部資料夾；換電腦或開新專案時，用 `install.sh` 安裝即可（見 §6）。
 
 ---
 
@@ -68,7 +72,7 @@
 
 ### 3.2 GitHub Flow 版控與發布類指令
 
-採用業界主流 **GitHub Flow**：單一常駐主線 `master` ＋ 短命功能／修復分支（`feature/<名稱>`、`fix/<名稱>`、`chore/<名稱>`）。日常開發禁止直接改 `master`，任務完成後背景原子 Commit，禁止自主 `git push`。
+採用業界主流 **GitHub Flow**：單一常駐主線 `master` ＋ 短命功能／修復分支（`feature/<名稱>`、`fix/<名稱>`、`chore/<名稱>`）。日常開發禁止直接改 `master`，任務完成後在前景原子 Commit（只提交本次任務的檔案，hook 失敗會如實回報），禁止自主 `git push`。注意：若已有名為 `feature` 的分支，Git 無法再建立 `feature/<名稱>`。
 
 Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱、全小寫且全專案一致（全專案性質可省略），描述小寫開頭、句尾不加句號；由 `.agents/hooks/commit-msg` 自動檢查，例如 `feat(pos): add transaction search`。Commit 與 PR 不留任何 AI 署名或產生標記，hook 會擋下。
 
@@ -78,9 +82,22 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
 | `開分支 feature/<名稱>`（或 `fix/<名稱>`） | 免確認 | `git-workflow` | 拉取最新 `origin/master` 並切出短命開發分支 |
 | `切回 <分支名>` | 免確認 | `git-workflow` | 若當前工作區有變更先在原分支原子 Commit，再切換至目標分支 |
 | `push分支` *(相容 `push到feature`)* | 免確認 | `git-workflow` | 在當前功能分支先拉後推至遠端備份（位於 `master` 時自動阻斷） |
-| `發布到master` *(相容 `push到master`)* | 單行確認 | `git-workflow` | 校驗不落後 `origin/master` → 更新繁中 `README.md` → Squash 合併進 `master` → 推送 → **自動刪除已合併的短命分支** |
+| `發布到master` *(相容 `push到master`)* | 單行確認（指令已明確授權時免） | `git-workflow` | 校驗不落後 `origin/master` → 執行 `check.sh` 與建置測試 → 必要時更新 `README.md` → Squash 合併（訊息由分支內容產生）→ 推送 → 刪除短命分支 → 回填 `change-log` Hash → 回報 CI |
 | `倒回上一個 commit` | 🛑 確認 | `git-workflow` | 僅限功能分支，顯示即將捨棄的 Commit 後執行 `git reset --hard HEAD~1`（不刪未追蹤檔） |
 | `git 重置化` | 🛑 二次確認 | `git-workflow` | 移除本地 `.git` 並重建 `master` 基底（若遠端已有歷史，是否強推須另行詢問人類） |
+| `整理成單一提交` | 🛑 二次確認 | `git-workflow` | 先建本地備份分支，再把 `master` 壓成一個提交並強制推送；其他遠端分支逐一確認後才刪除。適合作品集。 |
+
+### 3.3 規範自動檢查
+
+`.agents/scripts/check.sh` 把可以機械驗證的規則（`@Autowired`、`@Data`、`ddl-auto`、非原生 `@Query`、Controller 注入 Repository、原生 `confirm`、TS 色碼、`user-select: none`、原生時間欄位、Esc 重複監聽、`else if` 長鏈等）變成工具檢查：
+
+| 指令 | 作用 |
+| :--- | :--- |
+| `.agents/scripts/check.sh` | 檢查全專案，`ERROR` 必須處理、`WARN` 需人判斷；有 `ERROR` 時結束碼為 1 |
+| `.agents/scripts/check.sh --staged` | 只檢查暫存檔 |
+| `.agents/scripts/check.sh --list` | 列出所有規則代碼與說明 |
+
+`代碼最佳化`、`功能點收驗收` 與 `發布到master` 都會先執行它。規則不適用於本專案時，不要硬改程式碼，而是在 `AGENTS-PROJECT.md` 的 `check-ignore:` 登記規則代碼並寫明原因（範本由 `install.sh --project` 產生）。
 
 ---
 
@@ -123,40 +140,45 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
 
 ---
 
-## 6. 新專案導入（直接從既有專案複製）
+## 6. 安裝、升級與遷移
 
-本專案內的所有通用工作流檔案皆可獨立帶著走（跨電腦、跨 IDE、跨 AI Agent 通用）。
+### 6.1 安裝到專案
 
-### 6.1 複製到全新專案
+```bash
+# 在目標專案根目錄執行；<版本> 建議用標籤（例如 v1.2.0），避免跟著 master 變動
+curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版本>/remote-install.sh | bash -s -- --all
+```
 
-1. 在 Finder 打開既有專案根目錄（按 `⌘ + Shift + .` 顯示隱藏檔），或於終端機用 `cp -a`（可完整保留 `.claude/skills` 軟連結）。
-2. 複製以下通用檔案與資料夾到新專案根目錄（**不要複製**專案專屬的 `AGENTS-PROJECT.md` 與 `docs/`）：
+也可以在已 clone 的工作流目錄執行：`./install.sh "/path/to/project" --all`。
 
-| 檔案或資料夾 | 用途 | 依專案調整 |
-| :--- | :--- | :--- |
-| `AGENTS.md` | 核心規則 | 一律保留 |
-| `AGENTS-FRONT.md` | 前端規則 | 沒有前端就刪 |
-| `AGENTS-BACK.md` | 後端規則 | 沒有後端就刪 |
-| `AGENTS-UNITY.md` | Unity 規則 | 不是 Unity 專案就刪 |
-| `CLAUDE.md` | Claude Code 入口 | 刪掉沒有的規則檔那一行 |
-| `AI-AGENT-WORKFLOW-GUIDE.md` | 本手冊（AI Agent 工作流指導書） | 一律保留 |
-| `.agents/` | Skills（含簡報通用引擎 `assets/`）與 commit 檢查 hooks | 沒有後端可刪 `skills/security-baseline` |
-| `.claude/` | 內含 `skills` 捷徑，指向 `.agents/skills` | 一律保留 |
-| `.gitignore` | 排除以上檔案與 `.env` | 記得將上述工作流檔案與 `.env` 列入新專案 `.gitignore` |
+| 選項 | 作用 |
+| :--- | :--- |
+| `--all` | 前端通用規範 ＋ 後端規範與 `security-baseline` Skill |
+| `--front` / `--back` / `--unity` | 只裝對應的規範 |
+| `--ui-admin` | 加裝後台／管理系統介面預設組合（自動連帶 `--front`） |
+| `--project` | 目標沒有 `AGENTS-PROJECT.md` 時建立範本（含規則例外與 `commit-scopes:`） |
+| `--update` | 升級既有專案；啟用哪些規範由 `CLAUDE.md` 的 `@` 匯入判斷，不必重填參數 |
+| `--local-ignore` | 忽略規則寫入 `.git/info/exclude`，不修改 `.gitignore`（不想公開工具名稱時用） |
+| `--dry-run` | 只列出會做的事 |
 
-3. 開新的 AI 對話（規則只在對話開始時載入）。
-4. 描述要做什麼，請 AI 先寫 `docs/development-plan.md`，確認後再開發。
-5. 要版控時說 `初始化 git`：建立 GitHub 私有倉庫並自動啟用 commit 檢查（`git config core.hooksPath .agents/hooks`）。
+**安全保證**：安裝只替換本工具管理的檔案（`AGENTS*.md`、各 Skill 資料夾、hooks、scripts）。專案自己放在 `.claude/`（例如 `settings.json`）與 `.agents/`（自訂 Skill）的檔案不會被刪除，`CLAUDE.md` 只會補上缺少的匯入行。自己新增的 Skill 請取不同於內建的名稱；修改內建 Skill 的內容，升級時會被來源版本覆蓋。
 
-### 6.2 檢查
+### 6.2 沒有網路時的手動複製
+
+用 `cp -a` 複製 `AGENTS.md`、需要的 `AGENTS-*.md`、`AI-AGENT-WORKFLOW-GUIDE.md`、`CLAUDE.md`、`.agents/`、`.claude/` 到新專案根目錄（**不要複製**專案專屬的 `AGENTS-PROJECT.md` 與 `docs/`），再手動 `git config core.hooksPath .agents/hooks`，並把上述檔案列入 `.gitignore`。
+
+### 6.3 檢查
 
 | 檢查 | 預期 |
 | :--- | :--- |
 | `ls -la .claude` | `skills -> ../.agents/skills` |
+| `git config core.hooksPath` | `.agents/hooks` |
+| `.agents/scripts/check.sh --list` | 列出規則清單 |
 | 開新對話問「這個專案有哪些 Skills？」 | 列出 `.agents/skills/` 裡的 Skills |
-| 初始化 git 後 `git status --short` | 看不到 `AGENTS*.md`、`CLAUDE.md`、`.agents/`、`.claude/` |
+| `git status --short` | 看不到 `AGENTS*.md`、`CLAUDE.md`、`.agents/`、`.claude/` |
 
-### 6.3 維護與更新
+### 6.4 維護工作流本身
 
-- **就地改進**：直接在目前專案修改通用檔與 `.agents/skills/` 即可生效。
-- **同步給其他專案／換電腦**：直接把最新專案的通用檔與 `.agents/`、`.claude/` 複製過去覆蓋即可（各專案自己的 `AGENTS-PROJECT.md` 與 `docs/` 不受影響）。
+- 改動後在工作流 repo 執行 `bash tests/run.sh`，涵蓋安裝腳本、hooks 與檢查腳本；CI 在每次推送時自動執行。
+- 版本號在 `VERSION`，變更記錄在 `CHANGELOG.md`；發布時打版本標籤，讓各專案能鎖定版本。
+- 在專案內打磨出可跨專案複用的改良時，先確認差異不含單一專案專屬資訊，再回推到工作流 repo。

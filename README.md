@@ -2,7 +2,7 @@
 
 > 一套可跨電腦、跨專案快速導入的 **AI 協作工程工作流與標準化開發規範系統**，專為 **Antigravity（Gemini）**、**Claude Code** 與 **OpenAI Codex** 設計。
 
-[![Version](https://img.shields.io/badge/version-v1.1.0-111827.svg)](#)
+[![Version](https://img.shields.io/badge/version-v1.2.0-111827.svg)](CHANGELOG.md)
 [![Tools](https://img.shields.io/badge/AI%20Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-2563eb.svg)](#)
 
 這套工作流將軟體工程的架構底線、資安基準、Git 安全契約、系統分析逆向工程、QA 驗收與 HTML 簡報製作，沉澱為可重複複用的 **`AGENTS*.md` 憲法分層** 與 **`.agents/skills/` 模組化技能庫**，讓 AI Agent 在任何新舊專案中都能以一致的高品質標準協作，同時透過 `.gitignore` 隔離，**絕不污染業務專案的 Git 歷史**。
@@ -11,51 +11,39 @@
 
 ## 核心特色
 
-- **雲端單一真實來源（SSOT）**：任何電腦只要兩條指令即可從 GitHub「安裝最新」或「更新」，不依賴本機特定資料夾路徑。
-- **跨工具零縫銜接**：`.agents/skills/` 為唯一實體技能目錄，`.claude/skills` 自動以軟連結對齊，`CLAUDE.md` 依專案類型動態 `@` 匯入前後端規範。
-- **安全隔離不污染專案**：自動將工作流本機資產加入目標專案 `.gitignore`，業務專案遠端倉庫完全乾淨。
-- **Git Hooks 主動守門**：內建 `.agents/hooks/`，自動攔截 `.env`、金鑰憑證、本機專用資產誤提交，並檢查 Conventional Commits 格式與移除 AI 署名痕跡。
-- **9 大工程級 Skills 隨插即用**：涵蓋系統分析、註解稽核、程式碼最佳化、後端資安、QA 驗收、Mermaid 圖表、Git 版控、HTML 簡報製作與教學模式。
+- **單一真實來源（SSOT）**：任何電腦用 `install.sh` 即可安裝或升級，不依賴本機特定資料夾路徑；建議鎖定版本標籤。
+- **原則與偏好分離**：通用原則（資安、一致性、Git 安全）常駐；介面風格這類產品決定放在選用的 `AGENTS-UI-ADMIN.md`；專案自己的例外登記在 `AGENTS-PROJECT.md`，不必硬改程式碼去符合規範。
+- **工具強制，不靠記憶**：Git hooks 擋機敏檔、金鑰、本機資產與不合格式的 Commit；`check.sh` 檢查可機械驗證的規則。
+- **安全升級**：只替換本工具管理的檔案，不刪除專案自己放在 `.claude/`、`.agents/` 的內容，`CLAUDE.md` 只補缺少的匯入行。
+- **跨工具零縫銜接**：`.agents/skills/` 為唯一實體技能目錄，`.claude/skills` 以軟連結對齊。
+- **9 大工程級 Skills 隨插即用**：系統分析、註解稽核、程式碼最佳化、後端資安、QA 驗收、Mermaid、Git 版控、HTML 簡報與教學模式。
+- **自帶回歸測試**：`tests/run.sh` 涵蓋安裝、hooks 與檢查腳本，CI 每次推送執行。
 
 ---
 
-## 快速開始（只需兩個指令）
+## 快速開始
 
-在目標專案根目錄開啟終端機，依需求執行以下其中一條指令即可：
-
-### 1. 安裝最新（新專案首次導入）
+在目標專案根目錄執行。`<版本>` 建議填標籤（例如 `v1.2.0`）；填 `master` 則永遠抓最新，但不可重現。
 
 ```bash
-# 全端專案（載入 核心 + 前端 + 後端 規範與全部 Skills）
-curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/master/remote-install.sh | bash -s -- --all
+# 全端專案（核心 + 前端通用原則 + 後端規範與資安基準）
+curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版本>/remote-install.sh | bash -s -- --all
+
+# 升級既有專案（啟用哪些規範由 CLAUDE.md 判斷）
+curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版本>/remote-install.sh | bash -s -- --update
 ```
 
-也可依專案類型精簡載入：
-
-```bash
-# 僅前端專案
-curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/master/remote-install.sh | bash -s -- --front
-
-# 僅後端專案
-curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/master/remote-install.sh | bash -s -- --back
-
-# Unity 遊戲專案
-curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/master/remote-install.sh | bash -s -- --unity
-
-# 僅核心規範（不載入特化規則）
-curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/master/remote-install.sh | bash
-```
-
-### 2. 更新（既有專案升級至最新版）
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/master/remote-install.sh | bash -s -- --update
-```
-
-> `--update` 會自動偵測專案內既有的 `AGENTS-FRONT.md` / `AGENTS-BACK.md` 設定並保留啟用狀態，同時不會覆蓋專案專屬的 `AGENTS-PROJECT.md` 與 `docs/`。
+| 選項 | 作用 |
+|---|---|
+| `--all` / `--front` / `--back` / `--unity` | 依專案類型選用規範 |
+| `--ui-admin` | 加裝後台／管理系統介面預設組合（面向訪客的網站不需要） |
+| `--project` | 沒有 `AGENTS-PROJECT.md` 時建立範本（規則例外、commit-scopes） |
+| `--update` | 升級既有專案 |
+| `--local-ignore` | 忽略規則寫入 `.git/info/exclude`，不公開工具名稱 |
+| `--dry-run` | 只列出會做的事 |
 
 <details>
-<summary>離線或本機 clone 使用方式（選用）</summary>
+<summary>本機 clone 使用方式（選用）</summary>
 
 ```bash
 git clone https://github.com/EricXJason/ai-agent-workflow.git
@@ -71,15 +59,19 @@ git clone https://github.com/EricXJason/ai-agent-workflow.git
 
 | 檔案 / 目錄 | 角色說明 |
 |---|---|
-| `AGENTS.md` | **全域核心憲法**：優先級、零幻覺原則、日常工程底線、GitHub Flow 安全契約、註解底線 |
-| `AGENTS-FRONT.md` | **前端開發規範**：元件拆分、狀態管理、API Service 慣例與無障礙設計底線 |
-| `AGENTS-BACK.md` | **後端開發規範**：分層邊界、資料庫與交易一致性、錯誤處理與 API 契約 |
-| `AGENTS-UNITY.md` | **Unity 開發規範**：`.meta` 同步、Microsoft C# 命名、Zero-GC 效能與資產版控 |
-| `CLAUDE.md` | **Claude Code 啟動入口**：依安裝參數動態 `@` 匯入適用本專案的規範檔 |
-| `AI-AGENT-WORKFLOW-GUIDE.md` | **人類操作白皮書**：完整指令對照與日常使用指南（AI 無須載入） |
+| `AGENTS.md` | **全域核心憲法**：優先級、零幻覺原則、日常工程底線、GitHub Flow 安全契約、註解底線、自動檢查 |
+| `AGENTS-FRONT.md` | **前端通用原則**：抗破版、無障礙、互動一致性（只有一種做法，外觀由專案決定） |
+| `AGENTS-UI-ADMIN.md` | **選用**：後台／管理系統介面預設組合（直角風格、共用元件對照表） |
+| `AGENTS-BACK.md` | **後端規範**：分層邊界、資料庫與交易一致性、錯誤處理與 API 契約 |
+| `AGENTS-UNITY.md` | **Unity 規範**：`.meta` 同步、Microsoft C# 命名、Zero-GC 效能與資產版控 |
+| `templates/AGENTS-PROJECT.md` | **專案專屬範本**：共用元件名稱、commit-scopes、規則例外 |
+| `CLAUDE.md` | **Claude Code 啟動入口**：依安裝參數 `@` 匯入適用的規範 |
+| `AI-AGENT-WORKFLOW-GUIDE.md` | **人類操作白皮書**（AI 無須載入） |
 | `.agents/skills/` | **9 大跨工具標準 Skills**（唯一實體位置） |
-| `.agents/hooks/` | **Git Hooks 守衛**：防呆攔截機敏資訊與不合規 Commit |
-| `remote-install.sh` / `install.sh` | **遠端與本機一鍵安裝／升級腳本** |
+| `.agents/hooks/` | **Git Hooks**：攔截機敏資訊、本機資產、不合規 Commit 與 AI 署名 |
+| `.agents/scripts/check.sh` | **規範自動檢查**：`ERROR` / `WARN`，可用 `check-ignore:` 登記例外 |
+| `install.sh` / `remote-install.sh` | **安裝與升級腳本**（只替換本工具管理的檔案） |
+| `tests/run.sh` | **回歸測試**：安裝、hooks、檢查腳本 |
 
 ---
 
@@ -93,8 +85,8 @@ git clone https://github.com/EricXJason/ai-agent-workflow.git
 | `security-baseline` | 認證、Token、寄信、容器化時自動套用 | 雙 Token 輪替吊銷、Argon2id、CORS/CSRF、Dockerfile 資安基準 |
 | `qa-acceptance` | 「功能點收驗收」 | 執行全套整合測試、E2E、Lighthouse 與交付驗收 |
 | `presentation` | 製作／修改／匯出專案簡報時 | 1920×1080 單檔離線簡報（含演講講稿、PDF/PPTX/JPG/ZIP 匯出、字級與留白規範） |
-| `hud-mermaid` | 繪製架構圖、流程圖、ERD 時 | 全專案統一的深色 Sci-Fi HUD Mermaid 樣式與排版規範 |
-| `git-workflow` | 「開分支 / push分支 / 發布到master」等 | GitHub Flow 分支管理、防誤推 `master` 與發布前文件同步 |
+| `hud-mermaid` | 繪製架構圖、流程圖、ERD 時 | 全專案統一的 Mermaid 樣式（深色 HUD 或 neutral 二擇一）與排版規範 |
+| `git-workflow` | 「開分支 / push分支 / 發布到master / 整理成單一提交」等 | GitHub Flow 分支管理、發布前檢查、依分支內容產生 Squash 訊息、回報 CI |
 | `teaching-mode` | 「開啟 / 關閉開發教學模式」 | 漸進式引導與實作教學 |
 
 ---
@@ -103,7 +95,7 @@ git clone https://github.com/EricXJason/ai-agent-workflow.git
 
 當您在某個專案中實作並打磨出可跨專案複用的 Skill 改良時，可在該專案請 AI 協助「回推 workflow 到雲端」：
 1. 比對專案內修改的通用資產（`AGENTS*.md`、`.agents/`）與本倉庫最新版的 `git diff`。
-2. 人工確認差異不包含單一專案專屬資訊後，再提交並推送至本倉庫。
+2. 人工確認差異不包含單一專案專屬資訊後，再提交；提交前執行 `bash tests/run.sh`，通過後才推送並打版本標籤。
 
 ---
 
