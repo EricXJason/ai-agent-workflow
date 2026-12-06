@@ -125,6 +125,9 @@ stage_and_run "GitHub token 被擋" block "a.txt" "t=ghp_abcdefghijklmnopqrstuvw
 stage_and_run "寫死的密碼指派被擋" block "app.properties" "db.password=Sup3rSecretValue99"
 stage_and_run "環境變數引用放行" pass "app.properties" "db.password=\${DB_PASSWORD}"
 stage_and_run "短數值設定放行" pass "app.properties" "jwt.access-token-expiration-ms=900000"
+stage_and_run "程式碼的變數賦值不誤判" pass "src/A.java" 'this.accessTokenExpirationMs = accessTokenExpirationMsFromConfig;'
+stage_and_run "程式碼寫死的密碼字面值被擋" block "src/A.java" 'String apiKey = "Zk39sdf8723hsdf89234hsdf";'
+stage_and_run "測試目錄的假值放行" pass "src/test/A.java" 'String secret = "unit-test-secret-key-0123456789";'
 stage_and_run "allow-secret 標記放行" pass "t.java" 'String password = "test-value-0000000000"; // allow-secret'
 stage_and_run "AGENTS.md 被擋" block "AGENTS.md" "x"
 stage_and_run ".agents/ 被擋" block ".agents/x.sh" "x"
