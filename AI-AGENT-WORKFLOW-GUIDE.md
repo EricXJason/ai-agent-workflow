@@ -139,7 +139,7 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
 ### 6.1 安裝到專案
 
 ```bash
-# 在目標專案根目錄執行；<版本> 建議用標籤（例如 v1.3.0），避免跟著工作流的最新版變動
+# 在目標專案根目錄執行；<版本> 建議用標籤（例如 v1.3.1），避免跟著工作流的最新版變動
 curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版本>/remote-install.sh | bash -s -- --all
 ```
 

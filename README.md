@@ -2,7 +2,7 @@
 
 > 一套可跨電腦、跨專案快速導入的 **AI 協作工程工作流與標準化開發規範系統**，專為 **Antigravity（Gemini）**、**Claude Code** 與 **OpenAI Codex** 設計。
 
-[![Version](https://img.shields.io/badge/version-v1.3.0-111827.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.3.1-111827.svg)](CHANGELOG.md)
 [![Tools](https://img.shields.io/badge/AI%20Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-2563eb.svg)](#)
 
 這套工作流將軟體工程的架構底線、資安基準、Git 安全契約、系統分析逆向工程、QA 驗收與 HTML 簡報製作，沉澱為可重複複用的 **`AGENTS*.md` 憲法分層** 與 **`.agents/skills/` 模組化技能庫**，讓 AI Agent 在任何新舊專案中都能以一致的高品質標準協作，同時透過 `.gitignore` 隔離，**絕不污染業務專案的 Git 歷史**。
@@ -24,7 +24,7 @@
 
 ## 快速開始
 
-在目標專案根目錄執行。`<版本>` 建議填標籤（例如 `v1.3.0`）；填 `master` 則永遠抓本工作流的最新版，但不可重現。
+在目標專案根目錄執行。`<版本>` 建議填標籤（例如 `v1.3.1`）；填 `master` 則永遠抓本工作流的最新版，但不可重現。
 
 ```bash
 # 全端專案（核心 + 前端通用原則 + 後端規範與資安基準）
