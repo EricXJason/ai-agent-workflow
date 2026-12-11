@@ -209,9 +209,15 @@ check "README 版本徽章與 VERSION 一致" bash -c "grep -qF \"version-v\$(ca
 echo "▶ remote-install.sh"
 if [ -z "$(git -C "$SRC" status --porcelain 2>/dev/null)" ] && git -C "$SRC" rev-parse HEAD >/dev/null 2>&1; then
   P=$(new_repo remote)
-  BR=$(git -C "$SRC" branch --show-current)
-  if AI_WORKFLOW_REPO="file://$SRC" AI_WORKFLOW_REF="${BR:-master}" bash "$SRC/remote-install.sh" "$P" --front >/dev/null 2>&1; then ok "從指定版本安裝"; else bad "從指定版本安裝"; fi
-  check "遠端安裝後產生規範檔" test -f "$P/AGENTS-FRONT.md"
+  # [Why]: CI 以標籤觸發時是 detached HEAD，沒有目前分支，改用指向 HEAD 的標籤
+  REF=$(git -C "$SRC" branch --show-current)
+  [ -z "$REF" ] && REF=$(git -C "$SRC" describe --tags --exact-match HEAD 2>/dev/null)
+  if [ -z "$REF" ]; then
+    echo "  - HEAD 沒有分支也沒有標籤，略過"
+  else
+    if AI_WORKFLOW_REPO="file://$SRC" AI_WORKFLOW_REF="$REF" bash "$SRC/remote-install.sh" "$P" --front >/dev/null 2>&1; then ok "從指定版本安裝（${REF}）"; else bad "從指定版本安裝（${REF}）"; fi
+    check "遠端安裝後產生規範檔" test -f "$P/AGENTS-FRONT.md"
+  fi
 else
   echo "  - 工作樹有未提交的變更，略過（先 commit 再測）"
 fi
