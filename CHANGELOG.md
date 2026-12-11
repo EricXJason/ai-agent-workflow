@@ -18,6 +18,9 @@
 - `system-analysis` 的圖表風格依專案選定（HUD 或 neutral），不再與 `hud-mermaid` 衝突。
 - `teaching-mode` 寫明只在當次對話有效，且仍遵守常駐規範。
 
+### 修正
+- **安裝不再重複寫入忽略規則**：項目已被 `.git/info/exclude` 或全域設定忽略時，不再補寫進會公開的 `.gitignore`。
+
 ### 新增
 - **`demo-video` Skill**：專案展示影片（盤點、講稿定稿、逐幕擷取與口白對位、合成、字幕與縮圖、上傳文案），支援 Web、行動 App、Unity、API／CLI。
 - `AGENTS-PROJECT.md` 範本新增「文件與註解語言」「Mermaid 風格」欄位。

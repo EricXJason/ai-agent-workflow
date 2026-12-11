@@ -197,8 +197,13 @@ if [[ "$LOCAL_IGNORE" == true ]]; then
     echo "⚠ 目標專案不是 Git 專案，--local-ignore 無法使用，改寫入 .gitignore。" >&2
   fi
 fi
+IS_GIT=false
+git -C "$TARGET" rev-parse --git-dir >/dev/null 2>&1 && IS_GIT=true
 for entry in 'AGENTS*.md' 'CLAUDE.md' 'AI-AGENT-WORKFLOW-GUIDE.md' '.ai-workflow-version' '.agents/' '.claude/' \
              'docs/change-log.md' 'docs/check-list.md' 'docs/development-plan.md'; do
+  # [Why]: 已被任一忽略來源（.gitignore、.git/info/exclude、全域設定）涵蓋時不再補寫，
+  #        避免把已刻意放在 exclude 的項目重複寫進會公開的 .gitignore
+  if [[ "$IS_GIT" == true ]] && git -C "$TARGET" check-ignore -q --no-index "${entry/\*/}" 2>/dev/null; then continue; fi
   ensure_line "$IGNORE_FILE" "$entry"
 done
 

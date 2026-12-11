@@ -88,6 +88,12 @@ check "已有其他 hooksPath 時安裝仍正常完成" bash "$SRC/install.sh" "
 check "已有其他 hooksPath 時不覆蓋" bash -c "[ \"\$(git -C '$P' config core.hooksPath)\" = '.husky' ]"
 check_not "拒絕以工作流來源目錄當目標" bash "$SRC/install.sh" "$SRC" --front
 
+P=$(new_repo split-ignore)
+printf 'docs/change-log.md\ndocs/check-list.md\ndocs/development-plan.md\n' >> "$P/.git/info/exclude"
+bash "$SRC/install.sh" "$P" --front >/dev/null
+check_not "已由 .git/info/exclude 忽略的項目不重複寫進 .gitignore" grep -qxF 'docs/change-log.md' "$P/.gitignore"
+check "其他未忽略的項目仍寫入 .gitignore" grep -qxF 'CLAUDE.md' "$P/.gitignore"
+
 echo "▶ commit-msg hook"
 CM="$SRC/.agents/hooks/commit-msg"
 msg_ok()  { printf '%s\n' "$2" > "$WORK/msg"; if bash "$CM" "$WORK/msg" >/dev/null 2>&1; then ok "$1"; else bad "$1"; fi; }
