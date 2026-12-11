@@ -1,6 +1,6 @@
 # AGENTS-UNITY.md | Unity 遊戲引擎特化規範
 
-> 更新日期: 2026-12-06
+> 更新日期: 2026-12-12
 > 適用: Unity 6+ 與 C# 遊戲架構。繼承 `AGENTS.md`；註解底線見 `AGENTS.md` §5，完整 S～E 分級見 `comment-audit` Skill。
 
 ## 0. 硬性禁令與資產規則
@@ -29,14 +29,14 @@
 
 ## 2. 類別內成員順序
 
-覆寫 `AGENTS.md` §3 的 CRUD 順序：欄位 → 屬性 → Unity 生命週期（`Awake`、`OnEnable`、`Start`、`Update`、`FixedUpdate`、`LateUpdate`、`OnDisable`、`OnDestroy`）→ 公開方法 → 私有輔助方法。
+Unity 腳本一律採此順序：欄位 → 屬性 → Unity 生命週期（`Awake`、`OnEnable`、`Start`、`Update`、`FixedUpdate`、`LateUpdate`、`OnDisable`、`OnDestroy`）→ 公開方法 → 私有輔助方法。
 
 ## 3. Inspector 與註解
 
 - 使用 `[Header("...")]`、`[Space]` 分組 Inspector 欄位。
 - 每個 `.cs` 檔案頂部（類別上方）用 `/// <summary>` 寫責任、聯動（依賴哪些場景物件、Prefab 或腳本）、邊界；**每個公開方法與 Unity 生命週期方法、事件處理**都用 `/// <summary>` 寫具體意義（private 輔助方法依 `AGENTS.md` §5，不自明者才必須寫）；`[SerializeField]` 欄位用 `[Tooltip("...")]` 說明用途與單位。
 - 網路連線、帳號、存檔加密等資安相關腳本屬 S 級，逐步寫流程與每個安全設定的理由。
-- **UI 一致性**：同一種互動（對話框、按鈕、確認、存檔提示）全專案只用同一個共用 Prefab 與腳本，新增前先找既有的，沒有就做成共用元件後全專案一起改用。
+- **UI 一致性**（`AGENTS.md` §3 一致性優先在 Unity 的做法）：對話框、按鈕、確認、存檔提示各只用一個共用 Prefab 與腳本。
 
 ## 4. 效能與記憶體（Zero-GC）
 

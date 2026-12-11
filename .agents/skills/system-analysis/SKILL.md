@@ -29,5 +29,5 @@ description: >-
 
 ## 驗證標準
 - 規格書皆直接位於 `docs/` 根目錄，編號連續、順序符合排序範本，`overview` 導航與實際檔案一致。
-- 所有圖表（架構圖、流程圖、ERD）皆使用 `hud-mermaid` Skill 規範的深色 HUD Mermaid，禁止純文字 ASCII 方塊圖。
-- 內容與當前實體代碼 100% 一致，純臺灣繁體中文（用「臺」不用「台」，禁用簡體）。
+- 所有圖表（架構圖、流程圖、ERD）皆使用 `hud-mermaid` Skill 規範的 Mermaid（風格依專案選定的 HUD 或 neutral），禁止純文字 ASCII 方塊圖。
+- 內容與當前實體代碼 100% 一致，語言依 `AGENTS.md` §0。

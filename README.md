@@ -2,7 +2,7 @@
 
 > 一套可跨電腦、跨專案快速導入的 **AI 協作工程工作流與標準化開發規範系統**，專為 **Antigravity（Gemini）**、**Claude Code** 與 **OpenAI Codex** 設計。
 
-[![Version](https://img.shields.io/badge/version-v1.2.0-111827.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.3.0-111827.svg)](CHANGELOG.md)
 [![Tools](https://img.shields.io/badge/AI%20Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-2563eb.svg)](#)
 
 這套工作流將軟體工程的架構底線、資安基準、Git 安全契約、系統分析逆向工程、QA 驗收與 HTML 簡報製作，沉澱為可重複複用的 **`AGENTS*.md` 憲法分層** 與 **`.agents/skills/` 模組化技能庫**，讓 AI Agent 在任何新舊專案中都能以一致的高品質標準協作，同時透過 `.gitignore` 隔離，**絕不污染業務專案的 Git 歷史**。
@@ -16,14 +16,15 @@
 - **工具強制，不靠記憶**：Git hooks 擋機敏檔、金鑰、本機資產與不合格式的 Commit；`check.sh` 檢查可機械驗證的規則。
 - **安全升級**：只替換本工具管理的檔案，不刪除專案自己放在 `.claude/`、`.agents/` 的內容，`CLAUDE.md` 只補缺少的匯入行。
 - **跨工具零縫銜接**：`.agents/skills/` 為唯一實體技能目錄，`.claude/skills` 以軟連結對齊。
-- **9 大工程級 Skills 隨插即用**：系統分析、註解稽核、程式碼最佳化、後端資安、QA 驗收、Mermaid、Git 版控、HTML 簡報與教學模式。
+- **工程級 Skills 按需載入**：系統分析、註解稽核、程式碼最佳化、後端資安、QA 驗收、Mermaid、Git 版控、HTML 簡報、展示影片與教學模式（指令速查見操作手冊 §3）。
+- **適用所有專案**：核心規範與語言無關；主線 `main` / `master` 自動判斷；macOS、Linux、WSL 皆可執行。
 - **自帶回歸測試**：`tests/run.sh` 涵蓋安裝、hooks 與檢查腳本，CI 每次推送執行。
 
 ---
 
 ## 快速開始
 
-在目標專案根目錄執行。`<版本>` 建議填標籤（例如 `v1.2.0`）；填 `master` 則永遠抓最新，但不可重現。
+在目標專案根目錄執行。`<版本>` 建議填標籤（例如 `v1.3.0`）；填 `master` 則永遠抓本工作流的最新版，但不可重現。
 
 ```bash
 # 全端專案（核心 + 前端通用原則 + 後端規範與資安基準）
@@ -67,7 +68,7 @@ git clone https://github.com/EricXJason/ai-agent-workflow.git
 | `templates/AGENTS-PROJECT.md` | **專案專屬範本**：共用元件名稱、commit-scopes、規則例外 |
 | `CLAUDE.md` | **Claude Code 啟動入口**：依安裝參數 `@` 匯入適用的規範 |
 | `AI-AGENT-WORKFLOW-GUIDE.md` | **人類操作白皮書**（AI 無須載入） |
-| `.agents/skills/` | **9 大跨工具標準 Skills**（唯一實體位置） |
+| `.agents/skills/` | **跨工具標準 Skills**（唯一實體位置） |
 | `.agents/hooks/` | **Git Hooks**：攔截機敏資訊、本機資產、不合規 Commit 與 AI 署名 |
 | `.agents/scripts/check.sh` | **規範自動檢查**：`ERROR` / `WARN`，可用 `check-ignore:` 登記例外 |
 | `install.sh` / `remote-install.sh` | **安裝與升級腳本**（只替換本工具管理的檔案） |
@@ -75,19 +76,9 @@ git clone https://github.com/EricXJason/ai-agent-workflow.git
 
 ---
 
-## 內建 9 大工程 Skills
+## Skills 與指令
 
-| Skill | 觸發指令 / 適用情境 | 核心能力 |
-|---|---|---|
-| `system-analysis` | 「專案系統分析建立 / 更新」 | 逆向掃描實體程式碼，同步 `docs/` 編號規格書與 `check-list.md` |
-| `comment-audit` | 「專案註解確認」 | 依 S～E 資安與關鍵度分級全面稽核檔案頭摘要、方法註解與設定檔 |
-| `code-optimize` | 「代碼最佳化 / 嚴格專案最佳化」 | 重構重複邏輯、收斂分支與效能調校，並驗證單元測試與建置 |
-| `security-baseline` | 認證、Token、寄信、容器化時自動套用 | 雙 Token 輪替吊銷、Argon2id、CORS/CSRF、Dockerfile 資安基準 |
-| `qa-acceptance` | 「功能點收驗收」 | 執行全套整合測試、E2E、Lighthouse 與交付驗收 |
-| `presentation` | 製作／修改／匯出專案簡報時 | 1920×1080 單檔離線簡報（含演講講稿、PDF/PPTX/JPG/ZIP 匯出、字級與留白規範） |
-| `hud-mermaid` | 繪製架構圖、流程圖、ERD 時 | 全專案統一的 Mermaid 樣式（深色 HUD 或 neutral 二擇一）與排版規範 |
-| `git-workflow` | 「開分支 / push分支 / 發布到master / 整理成單一提交」等 | GitHub Flow 分支管理、發布前檢查、依分支內容產生 Squash 訊息、回報 CI |
-| `teaching-mode` | 「開啟 / 關閉開發教學模式」 | 漸進式引導與實作教學 |
+完整的中文指令、防護等級與對應 Skill 只維護在 [AI-AGENT-WORKFLOW-GUIDE.md §3](AI-AGENT-WORKFLOW-GUIDE.md#3-具體中文指令速查表skill-唯一清單)，本頁不重複列出。
 
 ---
 

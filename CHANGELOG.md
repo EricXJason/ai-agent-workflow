@@ -1,5 +1,27 @@
 # 變更記錄
 
+## v1.3.0
+
+### 通用性（任何語言、任何主線名稱）
+- **主線不再寫死 `master`**：`AGENTS.md` 定義「主線」為遠端預設分支（`main` 或 `master` 自動判斷）；`git-workflow` 所有指令改用 `$MAIN`，`發布到主線` 為正式指令，`發布到master`、`發布到main`、`push到master` 皆相容。
+- **`AGENTS.md` 只留與技術棧無關的規則**：HTTP 動詞、Controller 分層與 CRUD 方法順序移至 `AGENTS-BACK.md` §1；「前端先行」移至 `AGENTS-FRONT.md`；Spring 的 `@Value` 範例移至 Spring 章節；一致性原則改為通用一句，細則由各特化檔負責。
+- **沒有特化規範的技術棧**（Python、Go、Rust、行動原生等）明訂採社群標準風格與專案 linter。
+- **語言可由專案覆寫**：開源或跨國團隊可在 `AGENTS-PROJECT.md` 指定文件與註解語言；`comment-audit`、`system-analysis` 改為引用此設定。
+- **`AGENTS-BACK.md` 標明範圍**：§1、§4 適用所有後端；Spring 專屬規則標示「Java / Spring」；SQL 參數綁定改為通用規則；允許遷移工具（Flyway、Alembic、Prisma Migrate 等）作為 DDL 唯一路徑；全端框架（Next.js、Nuxt）沿用框架目錄。
+- **前端套件管理**：既有專案使用 `yarn` 或 `bun` 時沿用，不主動切換。
+- **明訂執行環境**：macOS、Linux、WSL / Git Bash；遠端以 GitHub 為準。
+
+### SSOT 與易讀性
+- **Skill 清單只維護一處**（操作手冊 §3）：`AGENTS.md`、README、手冊目錄樹不再逐一列出 Skill，也不再寫死「9 大」數量。
+- `AGENTS.md` 的檔案矩陣精簡為 AI 需要知道的角色，安裝細節留在操作手冊。
+- `.ai-workflow-version` 補進本機資產守衛清單。
+- `system-analysis` 的圖表風格依專案選定（HUD 或 neutral），不再與 `hud-mermaid` 衝突。
+- `teaching-mode` 寫明只在當次對話有效，且仍遵守常駐規範。
+
+### 新增
+- **`demo-video` Skill**：專案展示影片（盤點、講稿定稿、逐幕擷取與口白對位、合成、字幕與縮圖、上傳文案），支援 Web、行動 App、Unity、API／CLI。
+- `AGENTS-PROJECT.md` 範本新增「文件與註解語言」「Mermaid 風格」欄位。
+
 ## v1.2.0
 
 ### 修正（會造成損失或錯誤結果）

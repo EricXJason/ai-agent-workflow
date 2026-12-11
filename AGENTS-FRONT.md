@@ -1,12 +1,12 @@
 # AGENTS-FRONT.md | 前端通用規範
 
-> 更新日期: 2026-12-06
-> 適用: Web 前端與跨平台 App（Angular、React、Vue、Next.js、TypeScript）。繼承 `AGENTS.md`；HTTP 動詞與多分支映射見 `AGENTS.md` §3，註解底線見 §5。
+> 更新日期: 2026-12-12
+> 適用: Web 前端與跨平台 App（Angular、React、Vue、Next.js、TypeScript）。繼承 `AGENTS.md`；多分支映射見 `AGENTS.md` §3，註解底線見 §5；HTTP 動詞定義見 `AGENTS-BACK.md` §1（純前端專案依後端提供的 API 文件）。
 > 本檔只寫**任何前端專案都成立的原則**。視覺風格與共用元件的具體做法屬於產品決定：後台／管理系統可選用 `AGENTS-UI-ADMIN.md`；各專案實際的元件名稱與例外寫在 `AGENTS-PROJECT.md`。
 
 ## 1. 套件管理
 
-- 一律優先使用 `pnpm`（`pnpm add`、`pnpm install`、`pnpm run build`）。
+- 新專案一律使用 `pnpm`（`pnpm add`、`pnpm install`、`pnpm run build`）；既有專案已使用 `yarn.lock` 或 `bun.lockb` 時沿用，不主動切換。
 - 偵測到 `package-lock.json` 時，先詢問使用者是否切換。同意後刪除 `package-lock.json` 與 `node_modules/`，執行 `pnpm install` 產生 `pnpm-lock.yaml`。禁止同時保留兩種 lock 檔。
 
 ## 2. 命名與組織
@@ -21,7 +21,9 @@
 | 常數 | `UPPER_SNAKE_CASE` |
 | Hook / Composable | `use` 開頭（`useDebounce`） |
 
-通訊契約：前端呼叫的端點與動詞必須與後端 Controller 100% 一致。後端端點尚未就緒時，以繁中 `TODO:` 標註並提供暫代方案：
+**通訊契約**：前端呼叫的端點與動詞必須與後端 Controller 100% 一致。
+
+**前端先行**：後端未提供的功能可先做前端，資料暫存瀏覽器或使用暫代資料；服務檔以 `TODO: [端點對接]` 寫明預計端點並登記於 `docs/development-plan.md`，暫代資料不得進入正式發布；既有前後端功能修改時前後端一起改。標註格式：
 
 ```typescript
 /**

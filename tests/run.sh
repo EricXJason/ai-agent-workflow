@@ -184,6 +184,22 @@ P=$(new_repo clean)
 printf '/** 檔頭 */\nclass A {}\n' > "$P/A.java"; git -C "$P" add -A
 check "乾淨專案結束碼為 0" bash -c "cd '$P' && bash '$CK'"
 
+echo "▶ 文件一致性（SSOT）"
+MISSING=""
+for d in "$SRC"/.agents/skills/*/; do
+  n=$(basename "$d")
+  grep -q "\`$n\`" "$SRC/AI-AGENT-WORKFLOW-GUIDE.md" || MISSING="$MISSING $n"
+done
+if [ -z "$MISSING" ]; then ok "每個 Skill 都列在操作手冊的指令速查表"; else bad "操作手冊缺少 Skill:${MISSING}"; fi
+for d in "$SRC"/.agents/skills/*/; do
+  n=$(basename "$d")
+  head -5 "$d/SKILL.md" | grep -qx "name: $n" || { bad "Skill ${n} 的 SKILL.md name 與資料夾不一致"; continue; }
+done
+ok "SKILL.md 的 name 與資料夾名稱一致"
+check_not "常駐規範不寫死 master 分支（主線定義行除外）" bash -c "grep -n 'master' '$SRC/AGENTS.md' '$SRC/AGENTS-FRONT.md' '$SRC/AGENTS-BACK.md' '$SRC/AGENTS-UNITY.md' '$SRC/AGENTS-UI-ADMIN.md' | grep -v '主線'"
+check "VERSION 與 CHANGELOG 最新版本一致" bash -c "grep -m1 '^## v' '$SRC/CHANGELOG.md' | grep -qF \"v\$(cat '$SRC/VERSION')\""
+check "README 版本徽章與 VERSION 一致" bash -c "grep -qF \"version-v\$(cat '$SRC/VERSION')\" '$SRC/README.md'"
+
 echo "▶ remote-install.sh"
 if [ -z "$(git -C "$SRC" status --porcelain 2>/dev/null)" ] && git -C "$SRC" rev-parse HEAD >/dev/null 2>&1; then
   P=$(new_repo remote)

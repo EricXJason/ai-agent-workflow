@@ -14,8 +14,8 @@
 
 | 層級 | 載入時機 | 適合放置的內容 | 對應檔案 |
 | :--- | :--- | :--- | :--- |
-| **Rules（常駐契約）** | **每一輪對話強制載入** | 語言規範、資安與零幻覺底線、本機資產守衛、日常寫碼規範、常駐 Git 安全契約（禁止直接改 `master`／禁止自主 push／原子 Commit） | `AGENTS.md`、`AGENTS-FRONT.md`、`AGENTS-UI-ADMIN.md`（選用）、`AGENTS-BACK.md`、`AGENTS-UNITY.md`、`AGENTS-PROJECT.md`（專案專屬）、`CLAUDE.md` |
-| **Skills（具體動作）** | **平時僅保留索引，觸發任務才讀全文** | 多步驟 SOP（系統分析、註解稽核、代碼最佳化、功能驗收、教學模式、GitHub Flow 操作、簡報製作、Mermaid 樣式範本） | `.agents/skills/<name>/SKILL.md` |
+| **Rules（常駐契約）** | **每一輪對話強制載入** | 語言規範、資安與零幻覺底線、本機資產守衛、日常寫碼規範、常駐 Git 安全契約（禁止直接改主線／禁止自主 push／原子 Commit） | `AGENTS.md`、`AGENTS-FRONT.md`、`AGENTS-UI-ADMIN.md`（選用）、`AGENTS-BACK.md`、`AGENTS-UNITY.md`、`AGENTS-PROJECT.md`（專案專屬）、`CLAUDE.md` |
+| **Skills（具體動作）** | **平時僅保留索引，觸發任務才讀全文** | 多步驟 SOP（完整清單見 §3） | `.agents/skills/<name>/SKILL.md` |
 
 ---
 
@@ -31,19 +31,11 @@
 ├── AGENTS-UNITY.md             # Unity 日常規範（Unity 專案才保留）
 ├── AGENTS-PROJECT.md           # 專案專屬：共用元件名稱、commit-scopes、規則例外（install.sh --project 建立範本）
 ├── CLAUDE.md                   # Claude Code 啟動入口（僅 @ 匯入本專案適用的常駐檔）
-├── .agents/skills/             # 跨工具標準 Skills 庫（實體檔存放處）
-│   ├── system-analysis/        # 專案系統分析建立 / 更新（含 docs 規格書排序範本）
-│   ├── comment-audit/          # 專案註解確認（含 S~E 分級與設定檔分組範例）
-│   ├── code-optimize/          # 代碼最佳化 / 嚴格專案最佳化
-│   ├── qa-acceptance/          # 功能點收驗收（全套整合／E2E／Lighthouse）
-│   ├── teaching-mode/          # 開啟 / 關閉開發教學模式
-│   ├── hud-mermaid/            # Sci-Fi HUD 深色 Mermaid 圖表範本
-│   ├── git-workflow/           # GitHub Flow 版控與發布一條龍
-│   ├── presentation/           # 兩階段專案簡報與簡潔黑白風格規範
-│   └── security-baseline/      # 後端認證、Token、密碼、CORS、容器化標準（有後端才安裝）
+├── .agents/skills/             # 跨工具標準 Skills 庫（實體檔存放處；每個 Skill 一個資料夾，清單見 §3）
 ├── .agents/hooks/              # Git hooks：擋機敏檔、金鑰、本機檔與錯誤的 Commit 格式（git config core.hooksPath .agents/hooks）
 ├── .agents/scripts/check.sh    # 規範自動檢查：把可機械驗證的規則交給工具，而不是靠 AI 記得
 ├── .agents/.workflow-manifest  # 本工具管理的項目清單（升級時據此清除已淘汰項目，不會碰專案自己的檔案）
+├── .ai-workflow-version        # 目前安裝的工作流版本
 └── .claude/skills              # 軟連結 -> ../.agents/skills（讓 Claude Code 共用）
 ```
 
@@ -51,7 +43,7 @@
 
 ---
 
-## 3. 具體中文指令速查表
+## 3. 具體中文指令速查表（Skill 唯一清單）
 
 > **防誤觸設計**：以下精確指令只有在你以**獨立成句或明確祈使語氣下達**時才會觸發；若只是在討論、提問或引述中提及關鍵字，AI 不會誤執行。
 
@@ -69,23 +61,25 @@
 | `嚴格專案最佳化` | 🛑 清單確認 | `code-optimize` | 發布前盤點冗餘檔／未使用依賴／除錯日誌；**刪檔前必先呈報清單給人類確認**（Unity 專案自動阻斷） |
 | `功能點收驗收` | 免確認 | `qa-acceptance` | **唯一全套測試觸發點**：對照 `docs/check-list.md` 執行全量測試、E2E、Lighthouse（依專案形態適配） |
 | 「製作 / 修改專案簡報與講稿」 | 分階段確認 | `presentation` | 強制走完「階段一 `script.md` 定稿」才產出「階段二 `index.html`」並 100% 同步 |
+| `製作專案展示影片`（或 `重製專案 Demo 影片`） | 分階段確認 | `demo-video` | 盤點實機畫面 → 講稿定稿 → 逐幕擷取與口白對位 → 合成成片、縮圖、字幕 → 上傳文案（輸出於 `video/`） |
+| 新增或修改認證、Token、密碼、CORS、Cookie、寄信、Dockerfile | 自動套用 | `security-baseline` | 雙 Token 輪替吊銷、Argon2id、CORS／Cookie、容器化標準（只有後端專案才安裝） |
 
 ### 3.2 GitHub Flow 版控與發布類指令
 
-採用業界主流 **GitHub Flow**：單一常駐主線 `master` ＋ 短命功能／修復分支（`feature/<名稱>`、`fix/<名稱>`、`chore/<名稱>`）。日常開發禁止直接改 `master`，任務完成後在前景原子 Commit（只提交本次任務的檔案，hook 失敗會如實回報），禁止自主 `git push`。注意：若已有名為 `feature` 的分支，Git 無法再建立 `feature/<名稱>`。
+採用業界主流 **GitHub Flow**：單一常駐主線（遠端預設分支，`main` 或 `master` 自動判斷）＋ 短命功能／修復分支（`feature/<名稱>`、`fix/<名稱>`、`chore/<名稱>`）。日常開發禁止直接改主線，任務完成後在前景原子 Commit（只提交本次任務的檔案，hook 失敗會如實回報），禁止自主 `git push`。注意：若已有名為 `feature` 的分支，Git 無法再建立 `feature/<名稱>`。
 
 Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱、全小寫且全專案一致（全專案性質可省略），描述小寫開頭、句尾不加句號；由 `.agents/hooks/commit-msg` 自動檢查，例如 `feat(pos): add transaction search`。Commit 與 PR 不留任何 AI 署名或產生標記，hook 會擋下。
 
 | 具體中文指令 | 防護等級 | 對應 Skill | 實際執行內容 |
 | :--- | :--- | :--- | :--- |
-| `初始化 git` | 一次性 | `git-workflow` | 檢查 `.gitignore` 本機資產防護、用 `gh` 建立私有倉庫、偵測 SSH/HTTPS 並建立主線 `master` |
-| `開分支 feature/<名稱>`（或 `fix/<名稱>`） | 免確認 | `git-workflow` | 拉取最新 `origin/master` 並切出短命開發分支 |
+| `初始化 git` | 一次性 | `git-workflow` | 檢查 `.gitignore` 本機資產防護、用 `gh` 建立私有倉庫、偵測 SSH/HTTPS 並建立主線（預設 `master`） |
+| `開分支 feature/<名稱>`（或 `fix/<名稱>`） | 免確認 | `git-workflow` | 拉取最新主線並切出短命開發分支 |
 | `切回 <分支名>` | 免確認 | `git-workflow` | 若當前工作區有變更先在原分支原子 Commit，再切換至目標分支 |
-| `push分支` *(相容 `push到feature`)* | 免確認 | `git-workflow` | 在當前功能分支先拉後推至遠端備份（位於 `master` 時自動阻斷） |
-| `發布到master` *(相容 `push到master`)* | 單行確認（指令已明確授權時免） | `git-workflow` | 校驗不落後 `origin/master` → 執行 `check.sh` 與建置測試 → 必要時更新 `README.md` → Squash 合併（訊息由分支內容產生）→ 推送 → 刪除短命分支 → 回填 `change-log` Hash → 回報 CI |
+| `push分支` *(相容 `push到feature`)* | 免確認 | `git-workflow` | 在當前功能分支先拉後推至遠端備份（位於主線時自動阻斷） |
+| `發布到主線` *(相容 `發布到master`、`發布到main`、`push到master`)* | 單行確認（指令已明確授權時免） | `git-workflow` | 校驗不落後遠端主線 → 執行 `check.sh` 與建置測試 → 必要時更新 `README.md` → Squash 合併（訊息由分支內容產生）→ 推送 → 刪除短命分支 → 回填 `change-log` Hash → 回報 CI |
 | `倒回上一個 commit` | 🛑 確認 | `git-workflow` | 僅限功能分支，顯示即將捨棄的 Commit 後執行 `git reset --hard HEAD~1`（不刪未追蹤檔） |
-| `git 重置化` | 🛑 二次確認 | `git-workflow` | 移除本地 `.git` 並重建 `master` 基底（若遠端已有歷史，是否強推須另行詢問人類） |
-| `整理成單一提交` | 🛑 二次確認 | `git-workflow` | 先建本地備份分支，再把 `master` 壓成一個提交並強制推送；其他遠端分支逐一確認後才刪除。適合作品集。 |
+| `git 重置化` | 🛑 二次確認 | `git-workflow` | 移除本地 `.git` 並重建主線基底（若遠端已有歷史，是否強推須另行詢問人類） |
+| `整理成單一提交` | 🛑 二次確認 | `git-workflow` | 先建本地備份分支，再把主線壓成一個提交並強制推送；其他遠端分支逐一確認後才刪除。適合作品集。 |
 
 ### 3.3 規範自動檢查
 
@@ -97,7 +91,7 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
 | `.agents/scripts/check.sh --staged` | 只檢查暫存檔 |
 | `.agents/scripts/check.sh --list` | 列出所有規則代碼與說明 |
 
-`代碼最佳化`、`功能點收驗收` 與 `發布到master` 都會先執行它。規則不適用於本專案時，不要硬改程式碼，而是在 `AGENTS-PROJECT.md` 的 `check-ignore:` 登記規則代碼並寫明原因（範本由 `install.sh --project` 產生）。
+`代碼最佳化`、`功能點收驗收` 與 `發布到主線` 都會先執行它。規則不適用於本專案時，不要硬改程式碼，而是在 `AGENTS-PROJECT.md` 的 `check-ignore:` 登記規則代碼並寫明原因（範本由 `install.sh --project` 產生）。
 
 ---
 
@@ -113,8 +107,8 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
    - 第二步：`代碼最佳化`（重構結構並驗證 0 錯誤構建）
    - 第三步（發布前才執行）：`嚴格專案最佳化`（清理冗餘檔與除錯日誌）
 5. **驗收交付**：`功能點收驗收`（確認 `docs/check-list.md` 全數通過）。
-6. **發布收尾**：`發布到master`（自動完成 README 同步、Squash 上線並清理短命功能分支）。
-7. **對外展示（選配）**：需要簡報時，說「幫我製作專案簡報與講稿」。
+6. **發布收尾**：`發布到主線`（自動完成 README 同步、Squash 上線並清理短命功能分支）。
+7. **對外展示（選配）**：需要簡報時說「幫我製作專案簡報與講稿」；需要導覽影片時說「製作專案展示影片」。
 
 ### 4.1 簡報製作點餐指南（載體 × 色彩主題）
 
@@ -126,7 +120,7 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
 - **詳細規範與色票直達**：
   - [presentation 簡報製作規範](./.agents/skills/presentation/SKILL.md)（含輸出資料夾命名與快捷鍵）
   - [簡報 3 載體 × 8 主題色票表](./.agents/skills/presentation/references/themes.md)
-  - 其餘技能詳細說明可直接點擊：[`git-workflow`](./.agents/skills/git-workflow/SKILL.md)｜[`system-analysis`](./.agents/skills/system-analysis/SKILL.md)｜[`comment-audit`](./.agents/skills/comment-audit/SKILL.md)｜[`code-optimize`](./.agents/skills/code-optimize/SKILL.md)｜[`qa-acceptance`](./.agents/skills/qa-acceptance/SKILL.md)｜[`security-baseline`](./.agents/skills/security-baseline/SKILL.md)｜[`hud-mermaid`](./.agents/skills/hud-mermaid/SKILL.md)｜[`teaching-mode`](./.agents/skills/teaching-mode/SKILL.md)
+  - 其餘 Skill 的完整規範直接開啟 `.agents/skills/<名稱>/SKILL.md`。
 
 ---
 
@@ -145,7 +139,7 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
 ### 6.1 安裝到專案
 
 ```bash
-# 在目標專案根目錄執行；<版本> 建議用標籤（例如 v1.2.0），避免跟著 master 變動
+# 在目標專案根目錄執行；<版本> 建議用標籤（例如 v1.3.0），避免跟著工作流的最新版變動
 curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版本>/remote-install.sh | bash -s -- --all
 ```
 
@@ -163,11 +157,18 @@ curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版�
 
 **安全保證**：安裝只替換本工具管理的檔案（`AGENTS*.md`、各 Skill 資料夾、hooks、scripts）。專案自己放在 `.claude/`（例如 `settings.json`）與 `.agents/`（自訂 Skill）的檔案不會被刪除，`CLAUDE.md` 只會補上缺少的匯入行。自己新增的 Skill 請取不同於內建的名稱；修改內建 Skill 的內容，升級時會被來源版本覆蓋。
 
-### 6.2 沒有網路時的手動複製
+### 6.2 適用範圍
+
+- **作業系統**：macOS、Linux；Windows 請在 WSL 或 Git Bash 執行（`.claude/skills` 軟連結在原生 Windows 需開啟開發人員模式）。
+- **遠端**：GitHub（`git-workflow` 使用 `gh`）。GitLab 等其他平臺可使用分支與 Commit 規範，但推送、建立倉庫與 CI 回報需自行操作。
+- **技術棧**：`AGENTS.md` 適用所有語言；前端、後端、Unity 有特化規範；其他語言（Python、Go、Rust、行動原生等）採社群標準風格與專案的 linter。`check.sh` 目前只內建通用、Java / Spring 與 TypeScript / 前端規則。
+- **主線名稱**：`main` 或 `master` 皆可，依遠端預設分支自動判斷。
+
+### 6.3 沒有網路時的手動複製
 
 用 `cp -a` 複製 `AGENTS.md`、需要的 `AGENTS-*.md`、`AI-AGENT-WORKFLOW-GUIDE.md`、`CLAUDE.md`、`.agents/`、`.claude/` 到新專案根目錄（**不要複製**專案專屬的 `AGENTS-PROJECT.md` 與 `docs/`），再手動 `git config core.hooksPath .agents/hooks`，並把上述檔案列入 `.gitignore`。
 
-### 6.3 檢查
+### 6.4 檢查
 
 | 檢查 | 預期 |
 | :--- | :--- |
@@ -177,7 +178,7 @@ curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版�
 | 開新對話問「這個專案有哪些 Skills？」 | 列出 `.agents/skills/` 裡的 Skills |
 | `git status --short` | 看不到 `AGENTS*.md`、`CLAUDE.md`、`.agents/`、`.claude/` |
 
-### 6.4 維護工作流本身
+### 6.5 維護工作流本身
 
 - 改動後在工作流 repo 執行 `bash tests/run.sh`，涵蓋安裝腳本、hooks 與檢查腳本；CI 在每次推送時自動執行。
 - 版本號在 `VERSION`，變更記錄在 `CHANGELOG.md`；發布時打版本標籤，讓各專案能鎖定版本。
