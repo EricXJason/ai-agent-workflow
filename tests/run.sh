@@ -29,7 +29,7 @@ echo "▶ 安裝腳本"
 P=$(new_repo fresh)
 bash "$SRC/install.sh" "$P" --all >/dev/null
 check "安裝 --all：產生 AGENTS.md、前端與後端規範" bash -c "[ -f '$P/AGENTS.md' ] && [ -f '$P/AGENTS-FRONT.md' ] && [ -f '$P/AGENTS-BACK.md' ]"
-check_not "--all 不安裝後台介面組合與 Unity 規範" bash -c "[ -f '$P/AGENTS-UI-ADMIN.md' ] || [ -f '$P/AGENTS-UNITY.md' ]"
+check_not "--all 不安裝 Unity 規範" test -f "$P/AGENTS-UNITY.md"
 check "CLAUDE.md 匯入對應規範" bash -c "grep -qx '@AGENTS-FRONT.md' '$P/CLAUDE.md' && grep -qx '@AGENTS-BACK.md' '$P/CLAUDE.md'"
 check "後端專案安裝 security-baseline" test -d "$P/.agents/skills/security-baseline"
 check ".claude/skills 指向 ../.agents/skills" bash -c "[ \"\$(readlink '$P/.claude/skills')\" = '../.agents/skills' ]"
@@ -67,8 +67,7 @@ check "不在 manifest 內的資料夾不會被動" test -d "$P/.agents/skills/n
 
 echo "▶ 安裝選項"
 P=$(new_repo admin)
-bash "$SRC/install.sh" "$P" --ui-admin --project >/dev/null
-check "--ui-admin 連帶安裝前端規範與介面組合" bash -c "[ -f '$P/AGENTS-UI-ADMIN.md' ] && [ -f '$P/AGENTS-FRONT.md' ]"
+bash "$SRC/install.sh" "$P" --front --project >/dev/null
 check "--project 建立範本並匯入" bash -c "[ -f '$P/AGENTS-PROJECT.md' ] && grep -qx '@AGENTS-PROJECT.md' '$P/CLAUDE.md'"
 echo '自己的內容' > "$P/AGENTS-PROJECT.md"
 bash "$SRC/install.sh" "$P" --update --project >/dev/null
@@ -202,7 +201,7 @@ for d in "$SRC"/.agents/skills/*/; do
   head -5 "$d/SKILL.md" | grep -qx "name: $n" || { bad "Skill ${n} 的 SKILL.md name 與資料夾不一致"; continue; }
 done
 ok "SKILL.md 的 name 與資料夾名稱一致"
-check_not "常駐規範不寫死 master 分支（主線定義行除外）" bash -c "grep -n 'master' '$SRC/AGENTS.md' '$SRC/AGENTS-FRONT.md' '$SRC/AGENTS-BACK.md' '$SRC/AGENTS-UNITY.md' '$SRC/AGENTS-UI-ADMIN.md' | grep -v '主線'"
+check_not "常駐規範不寫死 master 分支（主線定義行除外）" bash -c "grep -n 'master' '$SRC/AGENTS.md' '$SRC/AGENTS-FRONT.md' '$SRC/AGENTS-BACK.md' '$SRC/AGENTS-UNITY.md' | grep -v '主線'"
 check "VERSION 與 CHANGELOG 最新版本一致" bash -c "grep -m1 '^## v' '$SRC/CHANGELOG.md' | grep -qF \"v\$(cat '$SRC/VERSION')\""
 check "README 版本徽章與 VERSION 一致" bash -c "grep -qF \"version-v\$(cat '$SRC/VERSION')\" '$SRC/README.md'"
 

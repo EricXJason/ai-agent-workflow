@@ -14,7 +14,7 @@
 
 | 層級 | 載入時機 | 適合放置的內容 | 對應檔案 |
 | :--- | :--- | :--- | :--- |
-| **Rules（常駐契約）** | **每一輪對話強制載入** | 語言規範、資安與零幻覺底線、本機資產守衛、日常寫碼規範、常駐 Git 安全契約（禁止直接改主線／禁止自主 push／原子 Commit） | `AGENTS.md`、`AGENTS-FRONT.md`、`AGENTS-UI-ADMIN.md`（選用）、`AGENTS-BACK.md`、`AGENTS-UNITY.md`、`AGENTS-PROJECT.md`（專案專屬）、`CLAUDE.md` |
+| **Rules（常駐契約）** | **每一輪對話強制載入** | 語言規範、資安與零幻覺底線、本機資產守衛、日常寫碼規範、常駐 Git 安全契約（禁止直接改主線／禁止自主 push／原子 Commit） | `AGENTS.md`、`AGENTS-FRONT.md`、`AGENTS-BACK.md`、`AGENTS-UNITY.md`、`AGENTS-PROJECT.md`（專案專屬）、`CLAUDE.md` |
 | **Skills（具體動作）** | **平時僅保留索引，觸發任務才讀全文** | 多步驟 SOP（完整清單見 §3） | `.agents/skills/<name>/SKILL.md` |
 
 ---
@@ -26,7 +26,6 @@
 ├── AI-AGENT-WORKFLOW-GUIDE.md  # 本白皮書（僅供人讀，AI 不主動載入）
 ├── AGENTS.md                   # 全域核心憲法（全類型專案通用；瘦身版）
 ├── AGENTS-FRONT.md             # 前端通用原則（含前端的專案才保留）
-├── AGENTS-UI-ADMIN.md          # 選用：後台／管理系統介面預設組合（面向訪客的網站不需要）
 ├── AGENTS-BACK.md              # 後端日常規範（含後端的專案才保留）
 ├── AGENTS-UNITY.md             # Unity 日常規範（Unity 專案才保留）
 ├── AGENTS-PROJECT.md           # 專案專屬：共用元件名稱、commit-scopes、規則例外（install.sh --project 建立範本）
@@ -139,7 +138,7 @@ Commit 訊息一律全英文 `type(scope): description`：scope 用模組名稱�
 ### 6.1 安裝到專案
 
 ```bash
-# 在目標專案根目錄執行；<版本> 建議用標籤（例如 v1.3.1），避免跟著工作流的最新版變動
+# 在目標專案根目錄執行；<版本> 建議用標籤（例如 v1.3.2），避免跟著工作流的最新版變動
 curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版本>/remote-install.sh | bash -s -- --all
 ```
 
@@ -149,7 +148,6 @@ curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版�
 | :--- | :--- |
 | `--all` | 前端通用規範 ＋ 後端規範與 `security-baseline` Skill |
 | `--front` / `--back` / `--unity` | 只裝對應的規範 |
-| `--ui-admin` | 加裝後台／管理系統介面預設組合（自動連帶 `--front`） |
 | `--project` | 目標沒有 `AGENTS-PROJECT.md` 時建立範本（含規則例外與 `commit-scopes:`） |
 | `--update` | 升級既有專案；啟用哪些規範由 `CLAUDE.md` 的 `@` 匯入判斷，不必重填參數 |
 | `--local-ignore` | 忽略規則寫入 `.git/info/exclude`，不修改 `.gitignore`（不想公開工具名稱時用） |

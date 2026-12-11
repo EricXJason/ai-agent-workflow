@@ -8,7 +8,6 @@
 #   --front       前端通用規範 AGENTS-FRONT.md
 #   --back        後端規範 AGENTS-BACK.md 與 security-baseline Skill
 #   --unity       Unity 規範 AGENTS-UNITY.md
-#   --ui-admin    後台／管理系統介面預設組合 AGENTS-UI-ADMIN.md（自動連帶 --front）
 # 行為選項:
 #   --update      升級既有專案；已啟用的規則檔由 CLAUDE.md 的 @ 匯入判斷，不必重填參數
 #   --project     目標專案沒有 AGENTS-PROJECT.md 時，建立範本（含規則例外與 commit-scopes）
@@ -28,7 +27,7 @@ if [[ $# -lt 1 || "$1" == "-h" || "$1" == "--help" ]]; then usage; exit 1; fi
 TARGET="$(cd "$1" && pwd)"
 shift
 
-USE_FRONT=false; USE_BACK=false; USE_UNITY=false; USE_UI_ADMIN=false
+USE_FRONT=false; USE_BACK=false; USE_UNITY=false
 IS_UPDATE=false; MAKE_PROJECT=false; LOCAL_IGNORE=false; DRY=false
 
 for arg in "$@"; do
@@ -37,7 +36,6 @@ for arg in "$@"; do
     --front) USE_FRONT=true ;;
     --back) USE_BACK=true ;;
     --unity) USE_UNITY=true ;;
-    --ui-admin) USE_UI_ADMIN=true ;;
     --update) IS_UPDATE=true ;;
     --project) MAKE_PROJECT=true ;;
     --local-ignore) LOCAL_IGNORE=true ;;
@@ -90,15 +88,12 @@ if [[ "$IS_UPDATE" == true ]]; then
     grep -qx '@AGENTS-FRONT.md' "$TARGET/CLAUDE.md" && USE_FRONT=true || true
     grep -qx '@AGENTS-BACK.md' "$TARGET/CLAUDE.md" && USE_BACK=true || true
     grep -qx '@AGENTS-UNITY.md' "$TARGET/CLAUDE.md" && USE_UNITY=true || true
-    grep -qx '@AGENTS-UI-ADMIN.md' "$TARGET/CLAUDE.md" && USE_UI_ADMIN=true || true
   else
     [[ -f "$TARGET/AGENTS-FRONT.md" ]] && USE_FRONT=true || true
     [[ -f "$TARGET/AGENTS-BACK.md" ]] && USE_BACK=true || true
     [[ -f "$TARGET/AGENTS-UNITY.md" ]] && USE_UNITY=true || true
-    [[ -f "$TARGET/AGENTS-UI-ADMIN.md" ]] && USE_UI_ADMIN=true || true
   fi
 fi
-[[ "$USE_UI_ADMIN" == true ]] && USE_FRONT=true
 
 echo "▶ 安裝來源: $SRC (v$(cat "$SRC/VERSION"))"
 echo "▶ 目標專案: $TARGET"
@@ -174,7 +169,6 @@ pick_spec() { # $1=旗標值 $2=檔名
   fi
 }
 pick_spec "$USE_FRONT" AGENTS-FRONT.md
-pick_spec "$USE_UI_ADMIN" AGENTS-UI-ADMIN.md
 pick_spec "$USE_BACK" AGENTS-BACK.md
 pick_spec "$USE_UNITY" AGENTS-UNITY.md
 

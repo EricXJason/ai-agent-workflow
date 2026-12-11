@@ -1,7 +1,7 @@
 # AGENTS.md | 全域 AI Agent 核心協定
 
 > 更新日期: 2026-12-12
-> 定位: 全域核心憲法（常駐 Rules，**任何語言、任何類型的專案都成立**）。技術棧專屬規範依專案類型選配（`AGENTS-FRONT.md`、`AGENTS-UI-ADMIN.md`、`AGENTS-BACK.md`、`AGENTS-UNITY.md`）；多步驟 SOP 放在 `.agents/skills/`（按需載入）；可由工具驗證的規則由 `.agents/scripts/check.sh` 檢查（見 §7）。
+> 定位: 全域核心憲法（常駐 Rules，**任何語言、任何類型的專案都成立**）。技術棧專屬規範依專案類型選配（`AGENTS-FRONT.md`、`AGENTS-BACK.md`、`AGENTS-UNITY.md`）；多步驟 SOP 放在 `.agents/skills/`（按需載入）；可由工具驗證的規則由 `.agents/scripts/check.sh` 檢查（見 §7）。
 
 ## 0. 閱讀約定與適用範圍
 
@@ -18,7 +18,7 @@
 | 檔案 / 目錄 | 角色 |
 | :--- | :--- |
 | `AGENTS.md` | 本檔：核心底線、優先級、Git 安全契約（常駐） |
-| `AGENTS-FRONT.md` / `AGENTS-UI-ADMIN.md` / `AGENTS-BACK.md` / `AGENTS-UNITY.md` | 技術棧特化規範（依 `CLAUDE.md` 匯入者常駐） |
+| `AGENTS-FRONT.md` / `AGENTS-BACK.md` / `AGENTS-UNITY.md` | 技術棧特化規範（依 `CLAUDE.md` 匯入者常駐） |
 | `AGENTS-PROJECT.md` | 本專案專屬：技術選擇、共用元件名稱、`commit-scopes:`、`check-ignore:` 與**規則例外**；由 AI 維護，沒有此檔時 scope 不檢查、所有檢查規則生效 |
 | `CLAUDE.md` | Claude Code 入口，只放 `@` 匯入 |
 | `.agents/skills/` | 按需載入的 Skills（**唯一實體位置**，`.claude/skills` 為軟連結）；可用指令見 `AI-AGENT-WORKFLOW-GUIDE.md` §3 |
@@ -37,7 +37,7 @@
 1. **資安與零幻覺**：禁止硬編碼金鑰；禁止捏造套件、端點、檔案或測試結果。
 2. **人類當次明確指示**：可覆寫以下一般規則，但不得覆寫第 1 條；破壞性操作仍須走確認流程。
 3. **修改邊界**：明確指定範圍時，禁止變動範圍外代碼。
-4. **專案與特化協定規則**：`AGENTS-PROJECT.md`（含其中登記的例外）優先於 `AGENTS-UI-ADMIN.md`，再優先於 `AGENTS-FRONT.md` / `AGENTS-BACK.md` / `AGENTS-UNITY.md`，後者再優先於本檔通用條款。
+4. **專案與特化協定規則**：`AGENTS-PROJECT.md`（含其中登記的例外）優先於 `AGENTS-FRONT.md` / `AGENTS-BACK.md` / `AGENTS-UNITY.md`，後者再優先於本檔通用條款。
 
 需求不明確或參數缺漏時，先提問，禁止推測。
 

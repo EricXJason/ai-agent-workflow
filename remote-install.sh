@@ -5,7 +5,7 @@
 #   安裝:  curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版本>/remote-install.sh | bash -s -- --all
 #   更新:  curl -fsSL https://raw.githubusercontent.com/EricXJason/ai-agent-workflow/<版本>/remote-install.sh | bash -s -- --update
 #   指定路徑: bash remote-install.sh "/path/to/project" --all
-# 版本: <版本> 建議填標籤（例如 v1.3.1）；腳本預設抓取與網址相同的標籤，沒有指定時才抓 master。
+# 版本: <版本> 建議填標籤（例如 v1.3.2）；腳本預設抓取與網址相同的標籤，沒有指定時才抓 master。
 #   也可用環境變數 AI_WORKFLOW_REF=<標籤或分支> 指定；AI_WORKFLOW_REPO 可換成自己的 fork。
 # 邊界: 會印出實際抓取的提交雜湊；其餘參數原樣交給 install.sh（見其說明）。
 # ============================================================================

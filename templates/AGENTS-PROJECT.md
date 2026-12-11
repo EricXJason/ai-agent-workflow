@@ -1,6 +1,6 @@
 # AGENTS-PROJECT.md | 本專案專屬規範
 
-> 本檔優先於 `AGENTS-UI-ADMIN.md`、`AGENTS-FRONT.md`、`AGENTS-BACK.md`、`AGENTS-UNITY.md` 與 `AGENTS.md`（見 `AGENTS.md` §2）。
+> 本檔優先於 `AGENTS-FRONT.md`、`AGENTS-BACK.md`、`AGENTS-UNITY.md` 與 `AGENTS.md`（見 `AGENTS.md` §2）。
 > 只寫「本專案才成立」的內容：技術選擇、共用元件名稱、Commit scope、規則例外。通用規則不要在這裡重寫。
 > 由 AI 維護：新增模組或共用元件時同步更新；刪掉不適用的段落即可。
 
